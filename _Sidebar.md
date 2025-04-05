@@ -1,0 +1,7 @@
++ [Home](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki)
++ [Resource](https://alonsoaliaga.com/WorldGuardMoreFlags)
+## Getting started
++ [Available flags](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags)
++ [Entry/Exit-Conditions](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Entry-Exit-Condition)
+## Plugin stats
++ [bStats](https://bstats.org/plugin/bukkit/WorldGuardMoreFlags/25371)
