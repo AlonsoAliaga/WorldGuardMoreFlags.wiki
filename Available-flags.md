@@ -1,0 +1,319 @@
+This plugin adds new useful flags to be used by server owners.\
+Some of them are good for lobbies, spawns, events or even minigames!
+
+This is the list of available flags:
+## `player-versions-allowed` 📛 
+
+**Usage:** `/rg flag region-identifier player-versions-allowed `\
+## `command-on-sneak` 🧎🏻‍♂️‍➡️
+Run commands when player sneaks.\
+Commands can be executed as console, player, player chat or message to player.
+
+`[CONSOLE]say %username% has sneaked in a region!`\
+`[PLAYER]/me My name is %username% and this is a command!`\
+`[CHAT]Hello, my name is %username% and this is a message!`\
+`[MESSAGE]&cThis message has been send to %username%!`\
+If not specified, it will be sent as message to the player.
+
+For multiple commands, join them using commas.
+
+**Usage:** `/rg flag region-identifier command-on-sneak [MESSAGE]&6You sneaked in this region. You will be send to spawn!,[CONSOLE]spawn %username%`
+## `command-on-release-sneak` 🚶🏻‍♂️‍➡️
+Run commands when player stops sneaking.\
+Commands can be executed as console, player, player chat or message to player.
+
+`[CONSOLE]say %username% has sneaked in a region!`\
+`[PLAYER]/me My name is %username% and this is a command!`\
+`[CHAT]Hello, my name is %username% and this is a message!`\
+`[MESSAGE]&cThis message has been send to %username%!`\
+If not specified, it will be sent as message to the player.
+
+For multiple commands, join them using commas.
+
+**Usage:** `/rg flag region-identifier command-on-release-sneak [MESSAGE]&6You released sneak in this region. You will be send to spawn!,[CONSOLE]spawn %username%`
+
+## `teleport-on-sneak` 🧎🏻‍♂️‍➡️
+Teleports the player to desired location when the player sneaks.
+
+**Input:**
+`here` Selects current player location.\
+`world,x,y,z,yaw?,pitch?` Selects target location.
+
+**Usage:** `/rg flag region-identifier teleport-on-sneak here`
+## `teleport-on-release-sneak` 🚶🏻‍♂️‍➡️
+Teleports the player to desired location when the player stops sneaking.
+
+**Input:**
+`here` Selects current player location.\
+`world,x,y,z,yaw?,pitch?` Selects target location.
+
+**Usage:** `/rg flag region-identifier teleport-on-release-sneak here`
+## `allow-block-place` 🔲
+Allows players place only specified materials or receive a message.\
+You can add many conditions, however only the first message of all conditions\
+will be sent to the player if match is not found.
+
+**⚠️ This is overriden by `deny-block-place` flag if present.**
+
+**Format:**\
+`material,material2,material3=ErrorMessage`
+
+**Allowed conditions:**\
+`MATERIAL` The material itself.\
+`startsWith:word` Check if material starts with the specified word.\
+`endsWith:word` Check if material ends with the specified word.
+
+**Usage:** `/rg flag region-identifier allow-block-place OBSIDIAN,endsWith:WOOL=&cYou cannot place this block here.`
+## `deny-block-place` 🔲
+Prevents players from breaking specified materials and receive a message.
+
+**Format:**\
+`material,material2,material3=ErrorMessage`
+
+**Allowed conditions:**\
+`MATERIAL` The material itself.\
+`startsWith:word` Check if material starts with the specified word.\
+`endsWith:word` Check if material ends with the specified word.
+
+**To add more than one condition use semicolons `;`!**
+
+**Usage:** `/rg flag region-identifier deny-block-place OBSIDIAN,endsWith:WOOL=&cYou cannot break obsidian or wool here.`\
+## `allow-block-break` 🔳
+Allows players place only specified materials or receive a message.\
+You can add many conditions, however only the first message of all conditions\
+will be sent to the player if match is not found.
+
+**⚠️ This is overriden by `deny-block-break` flag if present.**
+
+**Format:**\
+`material,material2,material3=ErrorMessage`
+
+**Allowed conditions:**\
+`MATERIAL` The material itself.\
+`startsWith:word` Check if material starts with the specified word.\
+`endsWith:word` Check if material ends with the specified word.
+
+**Usage:** `/rg flag region-identifier allow-block-break OBSIDIAN,endsWith:WOOL=&cYou cannot break this block here.`
+## `deny-block-break` 🔳
+Prevents players from breaking specified materials and receive a message.
+
+**Format:**\
+`material,material2,material3=ErrorMessage`
+
+**Allowed conditions:**\
+`MATERIAL` The material itself.\
+`startsWith:word` Check if material starts with the specified word.\
+`endsWith:word` Check if material ends with the specified word.
+
+**To add more than one condition use semicolons `;`!**
+
+**Usage:** `/rg flag region-identifier deny-block-break OBSIDIAN,endsWith:WOOL=&cYou cannot break obsidian or wool here.`\
+## `disable-chat` ✉️
+Disables player from sending messages.
+
+**Input:**\
+Message to be sent to the player.\
+Supports `-e` to not send any message.
+
+**Usage:** `/rg flag region-identifier disable-chat &cYou cannot send messages here.`
+## `villager-trade` 💎
+Disables trade with villagers and sends a message to player.
+
+**Input:**\
+Message to be sent to the player.\
+Supports `-e` to not send any message.
+
+This options disables:
+- Right clicking villagers
+- Opening merchant inventories (Cancels opening)
+- Clicking merchant inventories (Closes inventory)
+
+**Usage:** `/rg flag region-identifier villager-trade &cYou are not allowed to trade with villagers here.`
+
+# Upcoming flags in future updates!
+:warning: **THESE FLAGS ARE NOT AVAILABLE YET.**
+
+This is the list of upcoming flags to be added in future updates.\
+The list might be modified, some might be removed or new can be added.
+
+## `custom-chat-format` 🪪
+Gives chat a custom format. This might be overriden by other plugins.\
+**AlonsoChat should support this correclty. Report issues in our Discord.**
+
+**Format:**\
+`&6[EVENT] &e%username%&f: &7%message%`
+
+**Input:**\
+Input must contain these two placeholders.\
+`%username%` Replaced by player name.\
+`%message%` Replaced by player message.
+
+**Usage:** `/rg flag region-identifier custom-chat-format &6[EVENT] &e%username%&f: &7%message%`
+## `mob-fire-on-day` 🧟
+Prevents certain mobs from burning because of daylight.
+
+**This flag cancel damage, adds fire protection effect and set fire ticks to zero for affected entities.**\
+Only affects entities that burns on daylight. List is on config.yml file.
+
+**Input:**
+`Integer` Amount of ticks to for the fire protection effect. Recommended 40 (2 seconds).
+
+**Usage:** `/rg flag region-identifier mob-fire-on-day 40`
+## `mob-target` 🎯
+Prevents mobs from targeting entities including players.
+
+**Input**
+`ALLOW` Entity behaves normally.
+`DENY` Entities cannot target entities.
+
+**Usage:** `/rg flag region-identifier mob-target deny`
+## `mob-target-until-attacked` 🎯
+Prevents mobs from targeting entities including players unless player has damaged the entity first.
+
+**Input**
+`ALLOW` Entity behaves normally.
+`DENY` Entities cannot target entities.
+
+**Usage:** `/rg flag region-identifier mob-target-until-attacked deny`
+## `disable-fishing` 🎣
+Prevents player from fishing and sends a message to player.
+
+**Input:**\
+Message to be sent to the player.\
+Supports `-e` to not send any message.
+
+**Usage:** `/rg flag region-identifier disable-fishing &cYou cannot fish here.`
+## `disable-bow` 🏹
+Prevents player from shooting arrows using bows and sends a message to player.
+
+**Input:**\
+Message to be sent to the player.\
+Supports `-e` to not send any message.
+
+**Usage:** `/rg flag region-identifier disable-bow &cYou cannot use bows here.`
+## `disable-crafting` ⚒️
+Prevents player from crafting items and sends a message to player.
+
+**Input:**\
+Message to be sent to the player.\
+Supports `-e` to not send any message.
+
+**Usage:** `/rg flag region-identifier disable-crafting &cYou cannot craft items in this place.`
+## `teleport-on-death` ⛑️
+Teleports the player to desired location when the player dies.
+
+**This flag force player's respawn and teleports it to the desired location.**
+
+**Input:**
+`here` Selects current player location.\
+`world,x,y,z,yaw?,pitch?` Selects target location.
+
+:warning: **Respawn is delayed due to minecraft behavior, teleportation is not instant, it takes some ticks.**
+
+**Usage:** `/rg flag region-identifier teleport-on-death here`
+## `command-on-death` ✝️
+Run commands when player dies.\
+Commands can be executed as console, player, player chat or message to player.
+
+`[RESPAWN]` This allows forcing player's respawn.\
+`[CONSOLE]say %username% has sneaked in a region!`\
+`[PLAYER]/me My name is %username% and this is a command!`\
+`[CHAT]Hello, my name is %username% and this is a message!`\
+`[MESSAGE]&cThis message has been send to %username%!`\
+If not specified, it will be sent as message to the player.
+
+:warning: **If [RESPAWN] is present, all commands will be executed after player respawns. (Probably, after some ticks)**
+
+For multiple commands, join them using commas.
+
+**Usage:** `/rg flag region-identifier command-on-death [RESPAWN],[MESSAGE]&6You just died in this region.`
+## `disable-enderpearl-throw` 🟢
+Prevents player from throwing enderpearls and sends a message to player.
+
+**Input:**\
+Message to be sent to the player.\
+Supports `-e` to not send any message.
+
+**Usage:** `/rg flag region-identifier disable-enderpearl-throw &cYou cannot throw ender pearls here.`
+## `disable-enderpearl-teleport-from` 🟢
+Prevents player from teleporting using ender pearls from current region and sends a message to player.
+
+**Input:**\
+Message to be sent to the player.\
+Supports `-e` to not send any message.
+
+**Usage:** `/rg flag region-identifier disable-enderpearl-teleport-from &cYou cannot quit this region using ender pearls.`
+## `disable-enderpearl-teleport-to` 🟢
+Prevents player from teleporting using ender pearls to current region and sends a message to player.
+
+**Input:**\
+Message to be sent to the player.\
+Supports `-e` to not send any message.
+
+**Usage:** `/rg flag region-identifier disable-enderpearl-teleport-to &cYou cannot enter this region using ender pearls.`
+## `clear-chat-on-entry` 📄
+Clears player chat when entering a region.
+
+**⚠️ This will generate specified amount of lines with random colors (empty content)\
+to prevent some mods to group them like** `Empty line [x25]`
+
+**Input:**\
+Amount of lines to be sent to the player.
+
+**Usage:** `/rg flag region-identifier clear-chat-on-entry 25`
+## `disable-consume`
+
+**Usage:** `/rg flag region-identifier disable-potion-consume `\
+## `disable-sprint` 🏃🏻‍➡️
+Prevents player from sprinting and sends a message to player.
+
+**Input:**\
+Message to be sent to the player.\
+Supports `-e` to not send any message.
+
+**Usage:** `/rg flag region-identifier disable-sprint &cYou cannot sprint here.`
+## `disable-jump` 🤸🏻 (Paper only)
+Prevents player from jumping and sends a message to player.
+
+**Input:**\
+Message to be sent to the player.\
+Supports `-e` to not send any message.
+
+**Usage:** `/rg flag region-identifier disable-jump &cYou cannot jump in this region.`
+## `auto-fly` 🪽
+Auto enable fly for players, supports also by permission, set flying state and messages.
+
+**Input:**\
+Format: `permission,flying,Enabled message,Disable message`\
+`permission` Permission required. Supports `null` and `none` for no permission.\
+`flying` Should player enabled flying state too? Start flying without double jump?\
+`Enabled message` Message to be sent when fly is enabled. Supports `-e` for no message.\
+`Disable message` Message to be sent when fly is disabled. Supports `-e` for no message.\
+
+**Usage:** `/rg flag region-identifier auto-fly null,true,&aFly has been enabled!,&cFly has been disabled. Be careful!`
+## `knockback` 🤾🏻‍♂️
+Controls players' knockback when damaged (and probably by other causes).
+
+`ALLOW` Knockback works as intended.\
+`DENY` Removes player knockback.
+
+**Usage:** `/rg flag region-identifier knockback deny`
+## `keep-moving` 🏃🏻‍➡️🏃🏻
+Performs action if player doesn't move in a second.
+
+**Format:**\
+`WarningSeconds,Message before actions,Actions joined by commas`
+
+**Actions:**\
+`[DAMAGE]amount` Deals the amount of damage specified.\
+`[CONSOLE]command` Performs command as console.\
+`[PLAYER]command` Performs command as player.\
+`[POTION_EFFECT]type;ticks,amplifier` Adds potion effects to player. [Available potion types](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionEffectType.html)\
+`[MESSAGE]message` Sends message to player.
+
+**Input:**\
+`WarningSeconds` Amount of seconds before stopping is forbidden.\
+`Message on damage` Message to be sent each second. Supports `-e` for no message.\
+`Actions joined by commas` Actions to be executed.
+
+**Usage:** `/rg flag region-identifier keep-moving 3,&eKeep moving or your will receive damage. Starts in &b{} seconds&e!,[DAMAGE]2,[MESSAGE]&c&lKeep moving or you will receive damage!`
