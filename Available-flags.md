@@ -236,7 +236,7 @@ Teleports the player to desired location when the player dies.
 Run commands when player dies.\
 Commands can be executed as console, player, player chat or message to player.
 
-`[RESPAWN]` This allows forcing player's respawn.\
+`[RESPAWN]` This allows forcing player's respawn (Takes at least a tick).\
 `[CONSOLE]say %username% has sneaked in a region!`\
 `[PLAYER]/me My name is %username% and this is a command!`\
 `[CHAT]Hello, my name is %username% and this is a message!`\
@@ -244,6 +244,7 @@ Commands can be executed as console, player, player chat or message to player.
 If not specified, it will be sent as message to the player.
 
 :warning: **If [RESPAWN] is present, all commands will be executed after player respawns. (Probably, after some ticks)**
+:warning: **If you want to execute a command before player respawns add `[PRE_RESPAWN]` before the command.**
 
 For multiple commands, join them using commas.
 
