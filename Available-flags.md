@@ -183,6 +183,20 @@ Message to be sent to the player.\
 Supports `-e` to not send any message.
 
 **Usage:** `/rg flag region-identifier disable-fishing &cYou cannot fish here.`
+## `disable-damage-cause` 🚩
+Prevents player from receiving damage of specified damage cause and sends message to player.
+
+**Format:**\
+`DAMAGE_CAUSE_1,DAMAGE_CAUSE_2=Message`
+
+**Input:**\
+`DAMAGE_CAUSE` Damage cause to disable. [Full list of DamageCause here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html).\
+`Message` Message to be sent to the player when damage is cancelled.\
+Supports `-e` to not send any message.
+
+**To add more than one condition use semicolons `;`!**
+
+**Usage:** `/rg flag region-identifier disable-damage-cause FALL,DROWNING=&cYou cannot receive this kind of damage!`
 ## `disable-bow` 🏹
 Prevents player from shooting arrows using bows and sends a message to player.
 
@@ -316,4 +330,10 @@ Performs action if player doesn't move in a second.
 `Message on damage` Message to be sent each second. Supports `-e` for no message.\
 `Actions joined by commas` Actions to be executed.
 
-**Usage:** `/rg flag region-identifier keep-moving 3,&eKeep moving or your will receive damage. Starts in &b{} seconds&e!,[DAMAGE]2,[MESSAGE]&c&lKeep moving or you will receive damage!`
+**Usage:** `/rg flag region-identifier keep-moving 3,&eKeep moving or your will receive damage. Starts in &b{TIME} seconds&e!,[DAMAGE]2,[MESSAGE]&c&lKeep moving or you will receive damage!`
+
+## `entry-condition` 🏠
+[More information about entry conditions in this guide.](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Entry-&-Exit-Conditions)
+
+## `exit-condition` ⛩️
+[More information about exit conditions in this guide.](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Entry-&-Exit-Conditions)
