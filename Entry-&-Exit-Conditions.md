@@ -50,7 +50,8 @@ The full list of conditions will be detailed in this section.
 :warning: **Reminder:**\
 All conditions allow `Success-message` and `Failed-message`.\
 `Success-message` Message sent if player passes the condition.\
-`Failed-message` Message sent if player fails the condition.\
+`Failed-message` Message sent if player fails the condition.
+
 _**It's recommended to set the success message only to the last condition**_\
 _**and set all fail messages in case player fails any of them.**_
 
