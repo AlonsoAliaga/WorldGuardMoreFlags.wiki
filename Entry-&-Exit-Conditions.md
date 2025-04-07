@@ -186,14 +186,13 @@ This condition checks if the parsed input for player is NOT in the list provided
 ```yml
 Options:
   Conditions:
-    requires-not-holding-iron: //This is the condition block identifier (Use it for entry/exit flag)
-      requires-not-iron: //This is the condition identifier
+    only-1-20-and-above: //This is the condition block identifier (Use it for entry/exit flag)
+      requires-1-20: //This is the condition identifier
         Type: IS_PLAYER_VERSION
-        Input: "%player_item_in_hand%" //Supports PlaceholderAPI
-        List: "IRON_SWORD,IRON_AXE,IRON_PICKAXE,IRON_SHOVEL,IRON_HOE,IRON_SPADE"
+        Listed-versions: ""
         Ignore-case: true //Ignore case when checking? Default if not specified: false
         Success-message: ""
-        Failed-message: "&cYou cannot hold an iron tool to enter this region!"
+        Failed-message: "&cYou cannot enter this region with your current minecraft version!"
 ```
 ## `IS_NOT_PLAYER_VERSION`
 ## `CUSTOM`
