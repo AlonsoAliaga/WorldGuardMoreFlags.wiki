@@ -7,9 +7,42 @@ These conditions allows owners to filter which players can enter/exit a region.
 
 # What's the difference between condition and condition block?
 ## Condition
-Is the condition that will be checked for the player before entering/exiting a region.
+Is the condition that will be checked for the player before entering/exiting a region.\
+Identifiers of each condition is not important, it's just to allow creating many of them.
+
+⚠️ **Remember, you can have many conditions inside a condition block.**
+
 ## Condition block
-Is the section that contains all conditions inside, this is the one used for the flag.
+Is the section that contains all conditions inside that will be checked.
+
+⚠️ **This is the value you will have to use to set the region flag.**
+
+```yml
+Options:
+  Conditions:
+    exclusive-area-for-experts: //This is the CONDITION BLOCK identifier (Use it for entry/exit flag)
+      requires-vip: //This is the condition identifier (Not really important as it's not used)
+        Type: HAS_PERMISSION
+        Permission: "permission.vip"
+        Success-message: ""
+        Failed-message: "&cYou require &a[VIP]&c to access this region!"
+      requires-level-10: //This is the condition identifier (Not really important as it's not used)
+        Type: GREATHER_EQUAL_TAN
+        Input: "%player_level%"
+        Output: "10"
+        Success-message: "&aYou meet all requirements to access this region!"
+        Failed-message: "&cYou require &aLevel 10&c or above to access this region!"
+```
+
+In the previous example, the condition block is `exclusive-area-for-experts`.\
+This means the command to be used will be:\
+```
+/rg flag region-identifier entry-condition exclusive-area-for-experts
+```
+
+Once done, to access the region vip permission and level 10 will be required to enter.
+
+**You can combine entry and exit conditions to make cool mechanisms! Posibilities are infinite!**
 
 # Available conditions:
 The full list of conditions will be detailed in this section.
