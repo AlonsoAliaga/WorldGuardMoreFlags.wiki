@@ -4,6 +4,6 @@
 + [Available flags](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags)
 + [Entry/Exit-Conditions](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Entry-&-Exit-Conditions)
 ## Developer API
-+ [Available flags](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Developer-API)
++ [Hook with WorldGuardMoreFlags](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Developer-API)
 ## Plugin stats
 + [bStats](https://bstats.org/plugin/bukkit/WorldGuardMoreFlags/25371)
