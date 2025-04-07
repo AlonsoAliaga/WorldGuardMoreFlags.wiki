@@ -2,9 +2,6 @@ This plugin adds new useful flags to be used by server owners.\
 Some of them are good for lobbies, spawns, events or even minigames!
 
 This is the list of available flags:
-## `player-versions-allowed` 📛 
-
-**Usage:** `/rg flag region-identifier player-versions-allowed `\
 ## `command-on-sneak` 🧎🏻‍♂️‍➡️
 Run commands when player sneaks.\
 Commands can be executed as console, player, player chat or message to player.
