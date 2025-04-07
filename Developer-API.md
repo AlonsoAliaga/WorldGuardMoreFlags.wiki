@@ -53,6 +53,14 @@ public class MyCustomCondition extends Condition {
     }
 }
 ```
+**4.** Register the condition using our API.\
+
+```java
+   String successMessage = "&aYou have required level to enter this region!" //Or get it from your config.
+   String failMessage = "&cYou need at least level 25 to enter this region. Come back later!" //Or get it from your config.
+   Condition condition = new MyCustomCondition("require-plugin-level-25",successMessage,failMessage,yourPluginInstance);
+   WorldGuardMoreFlagsAPI.registerCustomCondition("require-plugin-level-25",condition);
+```
 
 
 
