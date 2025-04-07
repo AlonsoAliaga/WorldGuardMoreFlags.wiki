@@ -1,1 +1,199 @@
-e
+Information in this page applies for the following flags:
+- `entry-condition`
+- `exit-condition`
+
+# What are conditions for?
+These conditions allows owners to filter which players can enter/exit a region.
+
+# What's the difference between condition and condition block?
+## Condition
+Is the condition that will be checked for the player before entering/exiting a region.
+## Condition block
+Is the section that contains all conditions inside, this is the one used for the flag.
+
+# Available conditions:
+The full list of conditions will be detailed in this section.
+
+:warning: **Reminder:**\
+All conditions allow `Success-message` and `Failed-message`.\
+`Success-message` Message sent if player passes the condition.\
+`Failed-message` Message sent if player fails the condition.\
+_**It's recommended to set the success message only to the last condition**_\
+_**and set all fail messages in case player fails any of them.**_
+
+This is the full list of conditions available:
+## `HAS_PERMISSION`
+This condition checks if the player has an specific permission.\
+```yml
+Options:
+  Conditions:
+    requires-vip-to-enter: //This is the condition block identifier (Use it for entry/exit flag)
+      requires-vip: //This is the condition identifier
+        Type: HAS_PERMISSION
+        Permission: "permission.vip"
+        Success-message: "&aYou have permission to access this region!"
+        Failed-message: "&cYou require &a[VIP]&c to access this region!"
+```
+## `LACKS_PERMISSION`
+This condition checks if the player lacks an specific permission.\
+(This means the player can only pass the condition if doesn't have the permission)
+```yml
+Options:
+  Conditions:
+    only-regular-can-enter: //This is the condition block identifier (Use it for entry/exit flag)
+      no-vips: //This is the condition identifier
+        Type: LACKS_PERMISSION
+        Permission: "permission.vip"
+        Success-message: "&aYou can access this region!"
+        Failed-message: "&cOnly &7[REGULAR]&c players can access this region!"
+```
+## `GREATER_THAN`
+This condition checks if the parsed input for player is greater (NOT EQUAL) than the output.\
+```yml
+Options:
+  Conditions:
+    only-experts: //This is the condition block identifier (Use it for entry/exit flag)
+      require-level-10-or-above: //This is the condition identifier
+        Type: GREATER_THAN
+        Input: "%player_level%" //Supports PlaceholderAPI
+        Output: "9"
+        Success-message: "&aYou have the level required for this region!"
+        Failed-message: "&cYou need at least &aLevel 10&c to access this region!"
+```
+## `GREATER_EQUAL_THAN`
+This condition checks if the parsed input for player is greater or equal than the output.\
+```yml
+Options:
+  Conditions:
+    only-experts: //This is the condition block identifier (Use it for entry/exit flag)
+      require-level-10-or-above: //This is the condition identifier
+        Type: GREATER_EQUAL_THAN
+        Input: "%player_level%" //Supports PlaceholderAPI
+        Output: "10"
+        Success-message: "&aYou have the level required for this region!"
+        Failed-message: "&cYou need at least &aLevel 10&c to access this region!"
+```
+## `LOWER_THAN`
+This condition checks if the parsed input for player is lower (NOT EQUAL) than the output.\
+```yml
+Options:
+  Conditions:
+    only-newbies: //This is the condition block identifier (Use it for entry/exit flag)
+      require-level-5-or-below: //This is the condition identifier
+        Type: LOWER_THAN
+        Input: "%player_level%" //Supports PlaceholderAPI
+        Output: "6"
+        Success-message: "&aYou have the level required for this region!"
+        Failed-message: "&cYou need at most &aLevel 5&c to access this region!"
+```
+## `LOWER_EQUAL_THAN`
+This condition checks if the parsed input for player is lower or equal than the output.\
+```yml
+Options:
+  Conditions:
+    only-newbies: //This is the condition block identifier (Use it for entry/exit flag)
+      require-level-5-or-below: //This is the condition identifier
+        Type: LOWER_EQUAL_THAN
+        Input: "%player_level%" //Supports PlaceholderAPI
+        Output: "5"
+        Success-message: "&aYou have the level required for this region!"
+        Failed-message: "&cYou need at most &aLevel 5&c to access this region!"
+```
+## `EQUALS`
+This condition checks if the parsed input for player is equal than the output.\
+```yml
+Options:
+  Conditions:
+    only-pacific: //This is the condition block identifier (Use it for entry/exit flag)
+      not-in-combat: //This is the condition identifier
+        Type: EQUALS
+        Input: "%deluxecombat_in_combat%" //Supports PlaceholderAPI
+        Output: "false"
+        Success-message: ""
+        Failed-message: "&cYou cannot enter this region while in combat!"
+```
+## `NOT_EQUALS`
+This condition checks if the parsed input for player is NOT equal than the output.\
+```yml
+Options:
+  Conditions:
+    only-pacific: //This is the condition block identifier (Use it for entry/exit flag)
+      not-in-combat: //This is the condition identifier
+        Type: NOT_EQUALS
+        Input: "%deluxecombat_in_combat%" //Supports PlaceholderAPI
+        Output: "true"
+        Success-message: ""
+        Failed-message: "&cYou cannot enter this region while in combat!"
+```
+## `CONTAINS`
+This condition checks if the parsed input for player contains the specified word.\
+```yml
+Options:
+  Conditions:
+    requires-holding-sword: //This is the condition block identifier (Use it for entry/exit flag)
+      requires-sword: //This is the condition identifier
+        Type: CONTAINS
+        Input: "%player_item_in_hand%" //Supports PlaceholderAPI
+        Contains: "SWORD"
+        Ignore-case: true //Ignore case when checking? Default if not specified: false
+        Success-message: ""
+        Failed-message: "&cYou need to hold a sword to join this region!"
+```
+## `NOT_CONTAINS`
+This condition checks if the parsed input for player NOT contains the specified word.\
+```yml
+Options:
+  Conditions:
+    requires-not-holding-sword: //This is the condition block identifier (Use it for entry/exit flag)
+      requires-not-sword: //This is the condition identifier
+        Type: NOT_CONTAINS
+        Input: "%player_item_in_hand%" //Supports PlaceholderAPI
+        Not-contains: "SWORD"
+        Ignore-case: true //Ignore case when checking? Default if not specified: false
+        Success-message: ""
+        Failed-message: "&cYou cannot enter a region while holding a sword!"
+```
+## `IN_LIST`
+This condition checks if the parsed input for player is in the list provided.\
+```yml
+Options:
+  Conditions:
+    requires-holding-diamond-tool: //This is the condition block identifier (Use it for entry/exit flag)
+      requires-diamond: //This is the condition identifier
+        Type: IN_LIST
+        Input: "%player_item_in_hand%" //Supports PlaceholderAPI
+        List: "DIAMOND_SWORD,DIAMOND_AXE,DIAMOND_PICKAXE,DIAMOND_SHOVEL,DIAMOND_HOE,DIAMOND_SPADE"
+        Ignore-case: true //Ignore case when checking? Default if not specified: false
+        Success-message: ""
+        Failed-message: "&cYou must hold a diamond tool in your hand to enter this region!"
+```
+## `NOT_IN_LIST`
+This condition checks if the parsed input for player is NOT in the list provided.\
+```yml
+Options:
+  Conditions:
+    requires-not-holding-iron: //This is the condition block identifier (Use it for entry/exit flag)
+      requires-not-iron: //This is the condition identifier
+        Type: NOT_IN_LIST
+        Input: "%player_item_in_hand%" //Supports PlaceholderAPI
+        List: "IRON_SWORD,IRON_AXE,IRON_PICKAXE,IRON_SHOVEL,IRON_HOE,IRON_SPADE"
+        Ignore-case: true //Ignore case when checking? Default if not specified: false
+        Success-message: ""
+        Failed-message: "&cYou cannot hold an iron tool to enter this region!"
+```
+## `IS_PLAYER_VERSION`
+This condition checks if the parsed input for player is NOT in the list provided.\
+```yml
+Options:
+  Conditions:
+    requires-not-holding-iron: //This is the condition block identifier (Use it for entry/exit flag)
+      requires-not-iron: //This is the condition identifier
+        Type: IS_PLAYER_VERSION
+        Input: "%player_item_in_hand%" //Supports PlaceholderAPI
+        List: "IRON_SWORD,IRON_AXE,IRON_PICKAXE,IRON_SHOVEL,IRON_HOE,IRON_SPADE"
+        Ignore-case: true //Ignore case when checking? Default if not specified: false
+        Success-message: ""
+        Failed-message: "&cYou cannot hold an iron tool to enter this region!"
+```
+## `IS_NOT_PLAYER_VERSION`
+## `CUSTOM`
