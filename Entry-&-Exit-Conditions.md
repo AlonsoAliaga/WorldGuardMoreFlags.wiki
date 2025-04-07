@@ -262,6 +262,8 @@ The other plugin MUST create the full condition so WorldGuardMoreFlags parse it.
 You might not need this ever, but it's here in case a developer decides to add support.\
 Follow intructions from the plugin adding the condition or ask in his support server.
 
+⚠️ **The custom identifier is created by other plugin, so if you don't find it, ask the developer of that plugin.**
+
 ```yml
 Options:
   Conditions:
