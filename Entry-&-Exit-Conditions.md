@@ -182,17 +182,58 @@ Options:
         Failed-message: "&cYou cannot hold an iron tool to enter this region!"
 ```
 ## `IS_PLAYER_VERSION`
-This condition checks if the parsed input for player is NOT in the list provided.\
+This condition checks if the parsed input for player is in the versions provided.\
+Listed-versions option allows some range checks:\
+`Number+` All protocols above specified version.\
+`-Number` All protocols below specified version.\
+`Number-Number` All protocols between specified versions.
+
+⚠️ **You can use many range conditions using commas like `-57,120-250,422-650,700+`**
+
 ```yml
 Options:
   Conditions:
     only-1-20-and-above: //This is the condition block identifier (Use it for entry/exit flag)
       requires-1-20: //This is the condition identifier
         Type: IS_PLAYER_VERSION
-        Listed-versions: ""
-        Ignore-case: true //Ignore case when checking? Default if not specified: false
+        Listed-versions: "763+"
         Success-message: ""
-        Failed-message: "&cYou cannot enter this region with your current minecraft version!"
+        Failed-message: "&cYou need to use 1.20+ to enter this region!"
 ```
 ## `IS_NOT_PLAYER_VERSION`
+This condition checks if the parsed input for player is NOT in the versions provided.\
+Listed-versions option allows some range checks:\
+`Number+` All protocols above specified version.\
+`-Number` All protocols below specified version.\
+`Number-Number` All protocols between specified versions.
+
+⚠️ **You can use many range conditions using commas like `-57,120-250,422-650,700+`**
+
+```yml
+Options:
+  Conditions:
+    only-1-9-and-above: //This is the condition block identifier (Use it for entry/exit flag)
+      deny-1-8: //This is the condition identifier
+        Type: IS_NOT_PLAYER_VERSION
+        Listed-versions: "-47"
+        Success-message: ""
+        Failed-message: "&cYou cannot enter this region using 1.8.8 or older!"
+```
 ## `CUSTOM`
+This is to allow other plugins to create specific conditions for this plugin.\
+The other plugin MUST create the full condition so WorldGuardMoreFlags parse it.\
+
+⚠️ **All data from this type is controlled by the other plugin including ranges or bounds checks.**
+
+You might not need this ever, but it's here in case a developer decides to add support.\
+Follow intructions from the plugin adding the condition or ask in his support server.
+
+```yml
+Options:
+  Conditions:
+    custom-condition-1: //This is the condition block identifier (Use it for entry/exit flag)
+      condition-from-plugin: //This is the condition identifier
+        Type: CUSTOM
+        Custom-identifier: "custom-identifier-from-other-plugin"
+        Default-if-absent: true //If condition is not found, allow entry/exit?
+```
