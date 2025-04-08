@@ -392,7 +392,7 @@ Multiplies the jump force when player jumps.
 `Double` The amount to multiply the force.
 
 **Usage:** `/rg flag region-identifier jump-multiplier 1.5`
-## `size-multiplier`
+## `size-multiplier` 💪🏻
 Increases size of the player with the new attribute called SCALE and sends message.
 
 ⚠️ **Available only using latest versions of Spigot/Paper.**
