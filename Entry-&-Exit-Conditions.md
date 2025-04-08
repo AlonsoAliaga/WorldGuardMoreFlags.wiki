@@ -8,7 +8,7 @@ These conditions allows owners to filter which players can enter/exit a region.
 # What's the difference between condition and condition block?
 ## Condition
 Is the condition that will be checked for the player before entering/exiting a region.\
-Identifiers of each condition is not important, it's just to allow creating many of them.
+Identifiers of each condition are NOT important, it's just to allow creating many of them.
 
 ⚠️ **Remember, you can have many conditions inside a condition block.**
 
