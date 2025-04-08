@@ -280,9 +280,26 @@ to prevent some mods to group them like** `Empty line [x25]`
 Amount of lines to be sent to the player.
 
 **Usage:** `/rg flag region-identifier clear-chat-on-entry 25`
-## `disable-consume`
+## `disable-consume` 🍎
+Prevents player from eating certain materials and send a message.
 
-**Usage:** `/rg flag region-identifier disable-potion-consume `\
+**Format:**\
+`Material1,Material2=Message`
+
+**Input:**\
+`Material` Material to be blocked, there are some conditions too.\
+`Message` Message to send if a match is found.
+
+**Conditions:**\
+`startsWith:word` Check if material starts with a word.\
+`endssWith:word` Check if material ends with a word.\
+`ALL` Blocks all materials.
+
+**To add more than one condition use semicolons `;`!**
+
+**Example:** `POTION,endsWith:GOLDEN_APPLE=&cYou cannot buffs here!;ALL=&cYou cannot eat anything here.`
+
+**Usage:** `/rg flag region-identifier disable-consume POTION,endsWith:GOLDEN_APPLE=&cYou cannot buffs here!`
 ## `disable-sprint` 🏃🏻‍➡️
 Prevents player from sprinting and sends a message to player.
 
