@@ -4,6 +4,10 @@ Lite version contains all classes from Premium version so you can use it to make
 
 ⚠️ **Project is not available on repository, you MUST add the jar to your project.**
 
+💡**REMEMBER: There is a [huge list of available conditions](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Entry-&-Exit-Conditions) owners can use to create conditions.\
+That should be the first option in case you want them to use your data. If it's something complex,\
+you can use the following tutorial to add your own condition.**
+
 # How to hook with WorldGuardMoreFlags
 Download lite/premium version and add it to your project.
 
