@@ -342,7 +342,7 @@ Controls players' knockback when damaged (and probably by other causes).
 Performs action if player doesn't move in a second.
 
 **Format:**\
-`WarningSeconds,Message before actions,Actions joined by commas`
+`WarningSeconds,Message before actions,IgnoreAxisY?,Actions joined by commas`
 
 **Actions:**\
 `[DAMAGE]amount` Deals the amount of damage specified.\
@@ -354,6 +354,7 @@ Performs action if player doesn't move in a second.
 **Input:**\
 `WarningSeconds` Amount of seconds before stopping is forbidden.\
 `Message on damage` Message to be sent each second. Supports `-e` for no message.\
+`IgnoreAxisY?` Optional. If false, player is required to move in 3 axis. Default: true\
 `Actions joined by commas` Actions to be executed.
 
 **Usage:** `/rg flag region-identifier keep-moving 3,&eKeep moving or your will receive damage. Starts in &b{TIME} seconds&e!,[DAMAGE]2,[MESSAGE]&c&lKeep moving or you will receive damage!`
