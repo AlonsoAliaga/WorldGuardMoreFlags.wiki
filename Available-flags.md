@@ -367,9 +367,22 @@ Force player to crawl and sends a message.
 `Message` Message sent when player start crawling. Supports `-e` for no message.
 
 **Usage:** `/rg flag region-identifier force-crawl &eYou started crawling in this region!`
-## `damage-multiplier`
+## `damage-multiplier` ⚔️
+Multiplies damage checking the cause.
 
-**Usage:** `/rg flag region-identifier damage-multiplier`
+**Format:**\
+`DamageCause1,DamageCause2=MultiplierValue`
+
+**Input:**\
+`DamageCause` Damage cause to be multiplied. [Full list here.](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html)\
+`MultiplierValue` Double. Multiplier value for the received damage.
+
+You can also use `ALL` as DamageCause to multiply all damages.
+
+**To add more than one condition use semicolons `;`!**
+
+Following example will multiply damage from projectiles and fire by 2.0 and the rest by 1.5 only.\
+**Usage:** `/rg flag region-identifier damage-multiplier PROJECTILE,FIRE=2;ALL=1.5`
 ## `jump-multiplier` 🤾🏻
 Multiplies the jump force when player jumps.
 
@@ -380,8 +393,19 @@ Multiplies the jump force when player jumps.
 
 **Usage:** `/rg flag region-identifier jump-multiplier 1.5`
 ## `size-multiplier`
+Increases size of the player with the new attribute called SCALE and sends message.
 
-**Usage:** `/rg flag region-identifier size-multiplier`
+⚠️ **Available only using latest versions of Spigot/Paper.**
+
+**Format:**\
+`SizeValue,IncreaseMessage,DecreaseMessage`
+
+**Input:**\
+`SizeValue` Double. The new player size in the region.\
+`IncreaseMessage` Message to be sent when player increases. Supports -e for no message.\
+`DecreaseMessage` Message to be sent when player size return to normal. Supports -e for no message.
+
+**Usage:** `/rg flag region-identifier size-multiplier 2.5,&aYou are bigger now!,&cYou are normal size now.`
 ## `entry-condition` 🏠
 [More information about entry conditions in this guide.](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Entry-&-Exit-Conditions)
 
