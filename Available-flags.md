@@ -406,6 +406,16 @@ Increases size of the player with the new attribute called SCALE and sends messa
 `DecreaseMessage` Message to be sent when player size return to normal. Supports -e for no message.
 
 **Usage:** `/rg flag region-identifier size-multiplier 2.5,&aYou are bigger now!,&cYou are normal size now.`
+## `disable-held-slot-change` 🫲🏻
+Prevents player from changing held slot from hot bar and sends a message to player.
+
+⚠️ **THIS FLAG DOES NOT PREVENT PLAYERS FROM CHANGING ITEM BY USING THE MOUSE.**
+
+**Input:**\
+Message to be sent to the player.\
+Supports `-e` to not send any message.
+
+**Usage:** `/rg flag region-identifier disable-held-slot-change &cYou cannot change held slot here.`
 ## `entry-condition` 🏠
 [More information about entry conditions in this guide.](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Entry-&-Exit-Conditions)
 
