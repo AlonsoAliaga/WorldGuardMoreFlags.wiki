@@ -222,6 +222,8 @@ Listed-versions option allows some range checks:\
 `-Number` All protocols below specified version.\
 `Number-Number` All protocols between specified versions.
 
+💡 **[Check available protocol versions here.](https://minecraft.wiki/w/Minecraft_Wiki:Projects/wiki.vg_merge/Protocol_History)**
+
 ⚠️ **You can use many range conditions using commas like `-57,120-250,422-650,700+`**
 
 ```yml
@@ -240,6 +242,8 @@ Listed-versions option allows some range checks:\
 `Number+` All protocols above specified version.\
 `-Number` All protocols below specified version.\
 `Number-Number` All protocols between specified versions.
+
+💡 **[Check available protocol versions here.](https://minecraft.wiki/w/Minecraft_Wiki:Projects/wiki.vg_merge/Protocol_History)**
 
 ⚠️ **You can use many range conditions using commas like `-57,120-250,422-650,700+`**
 
