@@ -35,7 +35,7 @@ Options:
 ```
 
 In the previous example, the condition block is `exclusive-area-for-experts`.\
-This means the command to be used will be:\
+This means the command to be used will be:
 ```
 /rg flag region-identifier entry-condition exclusive-area-for-experts
 ```
