@@ -47,6 +47,8 @@ Teleports the player to desired location when the player stops sneaking.
 ## `teleport-on-jump` 🤾🏻
 Teleports the player to desired location when the player jumps.
 
+⚠️ **Available only using latest versions of Paper.**
+
 **Input:**
 `here` Selects current player location.\
 `x,y,z,yaw?,pitch?` Selects target location.
@@ -311,6 +313,8 @@ Supports `-e` to not send any message.
 ## `disable-jump` 🤸🏻 (Paper only)
 Prevents player from jumping and sends a message to player.
 
+⚠️ **Available only using latest versions of Paper.**
+
 **Input:**\
 Message to be sent to the player.\
 Supports `-e` to not send any message.
@@ -353,7 +357,30 @@ Performs action if player doesn't move in a second.
 `Actions joined by commas` Actions to be executed.
 
 **Usage:** `/rg flag region-identifier keep-moving 3,&eKeep moving or your will receive damage. Starts in &b{TIME} seconds&e!,[DAMAGE]2,[MESSAGE]&c&lKeep moving or you will receive damage!`
+## `force-crawl` 🏊🏻
+Force player to crawl and sends a message.
 
+⚠️ **Available only using latest versions of Paper.**
+
+**Input:**\
+`Message` Message sent when player start crawling. Supports `-e` for no message.
+
+**Usage:** `/rg flag region-identifier force-crawl &eYou started crawling in this region!`
+## `damage-multiplier`
+
+**Usage:** `/rg flag region-identifier damage-multiplier`
+## `jump-multiplier` 🤾🏻
+Multiplies the jump force when player jumps.
+
+⚠️ **Available only using latest versions of Paper.**
+
+**Input:**\
+`Double` The amount to multiply the force.
+
+**Usage:** `/rg flag region-identifier jump-multiplier 1.5`
+## `size-multiplier`
+
+**Usage:** `/rg flag region-identifier size-multiplier`
 ## `entry-condition` 🏠
 [More information about entry conditions in this guide.](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Entry-&-Exit-Conditions)
 
