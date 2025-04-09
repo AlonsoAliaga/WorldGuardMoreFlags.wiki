@@ -409,13 +409,35 @@ Increases size of the player with the new attribute called SCALE and sends messa
 ## `disable-held-slot-change` 🫲🏻
 Prevents player from changing held slot from hot bar and sends a message to player.
 
-⚠️ **THIS FLAG DOES NOT PREVENT PLAYERS FROM CHANGING ITEM BY USING THE MOUSE.**
+⚠️ **THIS FLAG DOES NOT PREVENT PLAYERS FROM CHANGING ITEM BY USING THE MOUSE OR DROPPING.**
 
 **Input:**\
 Message to be sent to the player.\
 Supports `-e` to not send any message.
 
 **Usage:** `/rg flag region-identifier disable-held-slot-change &cYou cannot change held slot here.`
+## `damage-activator` 💢
+Execute some actions when player receives an spefic damage casue.
+
+**Format:**\
+`MinDamage,DamageCauses?,Actions`
+
+**Input:**\
+`MinDamage` Minimum damage to active the actions.\
+`DamageCauses?` Optional. Add all damage causes you want. [Full list here.](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html)\
+`Actions` All actions that will be executed.
+
+**Actions:**\
+`[CANCEL_DAMAGE]` Cancels the damage.\
+`[SET_DAMAGE]Double` Set player damage.\
+`[SET_FALL_DISTANCE]Double` Set current player fall distance.\
+`[CONSOLE]Command` Execute command as console.\
+`[PLAYER]Command` Execute command as player.\
+`[MESSAGE]Message` Sends a message to the player.
+`[TELEPORT]here` Teleports player to location.\
+Supports `world,x,y,z,yaw,pitch` and `here`.
+
+**Usage:** `/rg flag region-identifier damage-activator 0.5,[CANCEL_DAMAGE],[TELEPORT]here,[MESSAGE]&cYou failed! Try again.`
 ## `entry-condition` 🏠
 [More information about entry conditions in this guide.](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Entry-&-Exit-Conditions)
 
