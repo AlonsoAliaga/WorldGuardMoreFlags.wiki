@@ -259,7 +259,7 @@ Options:
 ```
 ## `CUSTOM`
 This is to allow other plugins to create specific conditions for this plugin.\
-The other plugin MUST create the full condition so WorldGuardMoreFlags parse it.\
+The other plugin MUST create the full condition so WorldGuardMoreFlags parse it.
 
 ⚠️ **All data from this type is controlled by the other plugin including ranges or bounds checks.**
 
