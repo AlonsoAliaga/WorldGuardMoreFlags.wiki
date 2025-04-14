@@ -438,6 +438,66 @@ Execute some actions when player receives an spefic damage casue.
 Supports `world,x,y,z,yaw,pitch` and `here`.
 
 **Usage:** `/rg flag region-identifier damage-activator 0.5,[CANCEL_DAMAGE],[TELEPORT]here,[MESSAGE]&cYou failed! Try again.`
+## `disable-shield` 🛡️ (BETA - Might have bugs)
+Prevents player from using shield to block attacks and sends a message to player.
+
+⚠️ **Available only using latest versions of Minecraft.**
+
+**Input:**\
+Message to be sent to the player.\
+Supports `-e` to not send any message.
+
+**Usage:** `/rg flag region-identifier disable-shield &cYou cannot use shields in this region.`
+## `disable-totem` 🚑
+Prevents player from using totems to resurrect and sends a message to player.
+
+⚠️ **Available only using latest versions of Minecraft.**
+
+**Input:**\
+Message to be sent to the player.\
+Supports `-e` to not send any message.
+
+**Usage:** `/rg flag region-identifier disable-totem &cYou cannot use totems in this region.`
+## `disable-exp-gain` 🟡
+Prevents player from gaining experience and sends a message to player.
+
+⚠️ **Players might still gain exp if plugins force setting player experience.**
+
+**Input:**\
+Message to be sent to the player.\
+Supports `-e` to not send any message.
+
+**Usage:** `/rg flag region-identifier disable-exp-gain &cYou cannot gain experience in this region.`
+## `disable-armor-equip` 🥼🧥
+Prevents player from equipping armor and sends a message to player.
+
+⚠️ **Players might still be able to bypass this check using bugs or other plugins.**
+
+**Format:**\
+`ArmorType=Message`
+
+**Input:**\
+`ArmorType` Can be HELMET, CHESTPLATE, LEGGINGS, BOOTS or ALL (to affect all slots).\
+`Message` Message that will be sent to player. Supports `-e` to not send any message.
+
+**To add more than one condition use semicolons `;`!**
+
+**Usage:** `/rg flag region-identifier disable-armor-equip CHESPLATE=&cYou cannot equip chestplates here;ALL=&cYou cannot equip armor here.`
+## `disable-armor-unequip` 🧥
+Prevents player from unequipping armor and sends a message to player.
+
+⚠️ **Players might still be able to bypass this check using bugs or other plugins.**
+
+**Format:**\
+`ArmorType=Message`
+
+**Input:**\
+`ArmorType` Can be HELMET, CHESTPLATE, LEGGINGS, BOOTS or ALL (to affect all slots).\
+`Message` Message that will be sent to player. Supports `-e` to not send any message.
+
+**To add more than one condition use semicolons `;`!**
+
+**Usage:** `/rg flag region-identifier disable-armor-unequip CHESPLATE=&cYou cannot unequip chestplates here;ALL=&cYou cannot unequip armor here.`
 ## `entry-condition` 🏠
 [More information about entry conditions in this guide.](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Entry-&-Exit-Conditions)
 
