@@ -474,10 +474,11 @@ Prevents player from equipping armor and sends a message to player.
 ⚠️ **Players might still be able to bypass this check using bugs or other plugins.**
 
 **Format:**\
-`ArmorType=Message`
+`ArmorType,Material=Message`
 
 **Input:**\
 `ArmorType` Can be HELMET, CHESTPLATE, LEGGINGS, BOOTS or ALL (to affect all slots).\
+`Material` Can be any material. [Full list here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)\
 `Message` Message that will be sent to player. Supports `-e` to not send any message.
 
 **To add more than one condition use semicolons `;`!**
@@ -489,10 +490,11 @@ Prevents player from unequipping armor and sends a message to player.
 ⚠️ **Players might still be able to bypass this check using bugs or other plugins.**
 
 **Format:**\
-`ArmorType=Message`
+`ArmorType,Material=Message`
 
 **Input:**\
 `ArmorType` Can be HELMET, CHESTPLATE, LEGGINGS, BOOTS or ALL (to affect all slots).\
+`Material` Can be any material. [Full list here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)\
 `Message` Message that will be sent to player. Supports `-e` to not send any message.
 
 **To add more than one condition use semicolons `;`!**
