@@ -433,7 +433,7 @@ Execute some actions when player receives an spefic damage casue.
 `[SET_FALL_DISTANCE]Double` Set current player fall distance.\
 `[CONSOLE]Command` Execute command as console.\
 `[PLAYER]Command` Execute command as player.\
-`[MESSAGE]Message` Sends a message to the player.
+`[MESSAGE]Message` Sends a message to the player.\
 `[TELEPORT]here` Teleports player to location.\
 Supports `world,x,y,z,yaw,pitch` and `here`.
 
@@ -500,6 +500,26 @@ Prevents player from unequipping armor and sends a message to player.
 **To add more than one condition use semicolons `;`!**
 
 **Usage:** `/rg flag region-identifier disable-armor-unequip CHESPLATE=&cYou cannot unequip chestplates here;ALL=&cYou cannot unequip armor here.`
+## `void-action` 🕳️
+Execute some actions when player receives damage from void. (Useful for void teleport or similar)
+
+**Format:**\
+`Action1,Action2,Action3,etc`
+
+**Input:**\
+`Action` All actions that will be executed.
+
+**Actions:**\
+`[CANCEL_DAMAGE]` Cancels the damage.\
+`[SET_DAMAGE]Double` Set player damage.\
+`[SET_FALL_DISTANCE]Double` Set current player fall distance.\
+`[CONSOLE]Command` Execute command as console.\
+`[PLAYER]Command` Execute command as player.\
+`[MESSAGE]Message` Sends a message to the player.\
+`[TELEPORT]here` Teleports player to location.\
+Supports `world,x,y,z,yaw,pitch` and `here`.
+
+**Usage:** `/rg flag region-identifier void-action [CANCEL_DAMAGE],[TELEPORT]here,[MESSAGE]&aBoom! You are in spawn again.`
 ## `entry-condition` 🏠
 [More information about entry conditions in this guide.](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Entry-&-Exit-Conditions)
 
