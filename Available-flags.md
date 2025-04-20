@@ -550,6 +550,14 @@ Message to be sent to the player.\
 Supports `-e` to not send any message.
 
 **Usage:** `/rg flag region-identifier custom-death-message &c☠️ Player %username% died but how?`
+## `disable-crop-trample` 🌱
+Prevents player from trampling (destroying soil/farmland blocks) and sends a message to player.
+
+**Input:**\
+Message to be sent to the player.\
+Supports `-e` to not send any message.
+
+**Usage:** `/rg flag region-identifier disable-crop-trample &cYou cannot destroy crops here.`
 ## `entry-condition` 🏠
 [More information about entry conditions in this guide.](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Entry-&-Exit-Conditions)
 
