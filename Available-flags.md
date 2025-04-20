@@ -462,6 +462,7 @@ Supports `-e` to not send any message.
 Prevents player from gaining experience and sends a message to player.
 
 ⚠️ **Players might still gain exp if plugins force setting player experience.**
+⚠️ **This only affects experience obtained naturally from mining ores, using furnaces, etc..**
 
 **Input:**\
 Message to be sent to the player.\
@@ -520,6 +521,35 @@ Execute some actions when player receives damage from void. (Useful for void tel
 Supports `world,x,y,z,yaw,pitch` and `here`.
 
 **Usage:** `/rg flag region-identifier void-action [CANCEL_DAMAGE],[TELEPORT]here,[MESSAGE]&aBoom! You are in spawn again.`
+## `disable-bed` 🛏️
+Prevents player from right clicking bed and sends a message to player.
+
+**Input:**\
+Message to be sent to the player.\
+Supports `-e` to not send any message.
+
+**Usage:** `/rg flag region-identifier disable-bed &cYou cannot use beds in this region.`
+## `natural-exp-multiplier` 🛏️
+Multiplies experience obtained by players obtained naturally.
+
+⚠️ **This only affects experience obtained naturally from mining ores, using furnaces, etc..**
+
+**Format:**\
+`Permission1=Multiplier,Permission2=Multiplier,default=Multiplier`
+
+**Input:**\
+`Permission` Permission required to get specific multiplier. If `default` no permission is required.\
+`Multiplier` Multiplier to apply if player has the permission.\
+
+**Usage:** `/rg flag region-identifier natural-exp-multiplier permission.mvp=2.5,permission.vip=2,default=1.2`
+## `custom-death-message` ☠️
+Set custom death message if player dies in a region.
+
+**Input:**\
+Message to be sent to the player.\
+Supports `-e` to not send any message.
+
+**Usage:** `/rg flag region-identifier custom-death-message &c☠️ Player %username% died but how?`
 ## `entry-condition` 🏠
 [More information about entry conditions in this guide.](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Entry-&-Exit-Conditions)
 
