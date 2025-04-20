@@ -529,7 +529,7 @@ Message to be sent to the player.\
 Supports `-e` to not send any message.
 
 **Usage:** `/rg flag region-identifier disable-bed &cYou cannot use beds in this region.`
-## `natural-exp-multiplier` 🛏️
+## `natural-exp-multiplier` 🟢
 Multiplies experience obtained by players obtained naturally.
 
 ⚠️ **This only affects experience obtained naturally from mining ores, using furnaces, etc..**
