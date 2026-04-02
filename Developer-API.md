@@ -85,15 +85,15 @@ The new custom identifier must be used in the next format:
 ```yml
 Options:
   Conditions:
-    only-experts-in-team: //This is the condition block identifier (Use it for entry/exit flag)
-      level-25: //This is the condition identifier (Not used, just to make the config organized)
-        Type: CUSTOM //This is required to recognize the custom identifier.
+    only-experts-in-team: #This is the condition block identifier (Use it for entry/exit flag)
+      level-25: #This is the condition identifier (Not used, just to make the config organized)
+        Type: CUSTOM #This is required to recognize the custom identifier.
         Custom-identifier: "require-plugin-level-25"
-        Default-if-absent: true //If condition is not found, allow entry/exit?
-      is-member-team: //This is the condition identifier (Not used, just to make the config organized)
-        Type: CUSTOM //This is required to recognize the custom identifier.
+        Default-if-absent: true #If condition is not found, allow entry/exit?
+      is-member-team: #This is the condition identifier (Not used, just to make the config organized)
+        Type: CUSTOM #This is required to recognize the custom identifier.
         Custom-identifier: "is-member-of-a-team"
-        Default-if-absent: true //If condition is not found, allow entry/exit?
+        Default-if-absent: true #If condition is not found, allow entry/exit?
 ```
 In the example above one first condition requires level 25 and the second requires the player to be part of a team.
 
