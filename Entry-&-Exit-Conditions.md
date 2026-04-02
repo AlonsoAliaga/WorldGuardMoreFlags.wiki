@@ -86,7 +86,7 @@ This condition checks if the parsed input for player is greater (NOT EQUAL) than
 ```yml
 Options:
   Conditions:
-    only-experts: //This is the condition block identifier (Use it for entry/exit flag)
+    only-experts: #This is the condition block identifier (Use it for entry/exit flag)
       require-level-10-or-above: #This is the condition identifier
         Type: GREATER_THAN
         Input: "%player_level%" #Supports PlaceholderAPI
