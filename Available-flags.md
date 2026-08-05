@@ -353,7 +353,7 @@ Performs action if player doesn't move in a second.
 
 **Input:**\
 `WarningSeconds` Amount of seconds before stopping is forbidden.\
-`Message on damage` Message to be sent each second. Supports `-e` for no message.\
+`Warning Message` Message to be sent each second. Supports `-e` for no message.\
 `IgnoreAxisY?` Optional. If false, player is required to move in 3 axis. Default: true\
 `Actions joined by semicolons` Actions to be executed.
 
@@ -361,7 +361,7 @@ Performs action if player doesn't move in a second.
 ## `force-crawl` 🏊🏻
 Force player to crawl and sends a message.
 
-⚠️ **Available only using latest versions of Paper.**
+⚠️ **Requires [GSit](www.spigotmc.org/resources/62325/) plugin to work. Without it, it will NOT work.**
 
 **Input:**\
 `Message` Message sent when player start crawling. Supports `-e` for no message.
