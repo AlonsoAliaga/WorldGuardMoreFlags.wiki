@@ -245,9 +245,9 @@ If not specified, it will be sent as message to the player.
 :warning: **If [RESPAWN] is present, all commands will be executed after player respawns. (Probably, after some ticks)**
 :warning: **If you want to execute a command before player respawns add `[PRE_RESPAWN]` before the command.**
 
-For multiple commands, join them using commas.
+For multiple commands, join them using semicolons.
 
-**Usage:** `/rg flag region-identifier command-on-death [RESPAWN],[MESSAGE]&6You just died in this region.`
+**Usage:** `/rg flag region-identifier command-on-death [RESPAWN];[MESSAGE]&6You just died in this region.`
 ## `disable-enderpearl-throw` 🟢
 Prevents player from throwing enderpearls and sends a message to player.
 
@@ -324,13 +324,13 @@ Supports `-e` to not send any message.
 Auto enable fly for players, supports also by permission, set flying state and messages.
 
 **Input:**\
-Format: `permission,flying,Enabled message,Disable message`\
+Format: `permission;flying;Enabled message;Disable message`\
 `permission` Permission required. Supports `null` and `none` for no permission.\
 `flying` Should player enabled flying state too? Start flying without double jump?\
 `Enabled message` Message to be sent when fly is enabled. Supports `-e` for no message.\
 `Disable message` Message to be sent when fly is disabled. Supports `-e` for no message.\
 
-**Usage:** `/rg flag region-identifier auto-fly null,true,&aFly has been enabled!,&cFly has been disabled. Be careful!`
+**Usage:** `/rg flag region-identifier auto-fly null;true;&aFly has been enabled!;&cFly has been disabled. Be careful!`
 ## `knockback` 🤾🏻‍♂️
 Controls players' knockback when damaged (and probably by other causes).
 
@@ -342,22 +342,22 @@ Controls players' knockback when damaged (and probably by other causes).
 Performs action if player doesn't move in a second.
 
 **Format:**\
-`WarningSeconds,Message before actions,IgnoreAxisY?,Actions joined by commas`
+`WarningSeconds;Message before actions;IgnoreAxisY?;Actions joined by semicolons`
 
 **Actions:**\
 `[DAMAGE]amount` Deals the amount of damage specified.\
 `[CONSOLE]command` Performs command as console.\
 `[PLAYER]command` Performs command as player.\
-`[POTION_EFFECT]type;ticks,amplifier` Adds potion effects to player. [Available potion types](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionEffectType.html)\
+`[POTION_EFFECT]type,ticks,amplifier` Adds potion effects to player. [Available potion types](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionEffectType.html)\
 `[MESSAGE]message` Sends message to player.
 
 **Input:**\
 `WarningSeconds` Amount of seconds before stopping is forbidden.\
 `Message on damage` Message to be sent each second. Supports `-e` for no message.\
 `IgnoreAxisY?` Optional. If false, player is required to move in 3 axis. Default: true\
-`Actions joined by commas` Actions to be executed.
+`Actions joined by semicolons` Actions to be executed.
 
-**Usage:** `/rg flag region-identifier keep-moving 3,&eKeep moving or your will receive damage. Starts in &b{TIME} seconds&e!,[DAMAGE]2,[MESSAGE]&c&lKeep moving or you will receive damage!`
+**Usage:** `/rg flag region-identifier keep-moving 3;&eKeep moving or your will receive damage. Starts in &b{TIME} seconds&e!;[DAMAGE]2;[MESSAGE]&c&lKeep moving or you will receive damage!`
 ## `force-crawl` 🏊🏻
 Force player to crawl and sends a message.
 
@@ -386,7 +386,8 @@ Following example will multiply damage from projectiles and fire by 2.0 and the 
 ## `jump-multiplier` 🤾🏻
 Multiplies the jump force when player jumps.
 
-⚠️ **Available only using latest versions of Paper.**
+⚠️ **Available only using latest versions of Paper.**\
+⚠️ **Do not use with `knockback` flag as it will bug.**
 
 **Input:**\
 `Double` The amount to multiply the force.
@@ -395,17 +396,17 @@ Multiplies the jump force when player jumps.
 ## `size-multiplier` 💪🏻
 Increases size of the player with the new attribute called SCALE and sends message.
 
-⚠️ **Available only using latest versions of Spigot/Paper.**
+⚠️ **Available only using latest versions of Spigot/Paper. (1.20.5+)**
 
 **Format:**\
-`SizeValue,IncreaseMessage,DecreaseMessage`
+`SizeValue;IncreaseMessage;DecreaseMessage`
 
 **Input:**\
 `SizeValue` Double. The new player size in the region.\
 `IncreaseMessage` Message to be sent when player increases. Supports -e for no message.\
 `DecreaseMessage` Message to be sent when player size return to normal. Supports -e for no message.
 
-**Usage:** `/rg flag region-identifier size-multiplier 2.5,&aYou are bigger now!,&cYou are normal size now.`
+**Usage:** `/rg flag region-identifier size-multiplier 2.5;&aYou are bigger now!;&cYou are normal size now.`
 ## `disable-held-slot-change` 🫲🏻
 Prevents player from changing held slot from hot bar and sends a message to player.
 
@@ -437,7 +438,7 @@ Execute some actions when player receives an spefic damage casue.
 `[TELEPORT]here` Teleports player to location.\
 Supports `world,x,y,z,yaw,pitch` and `here`.
 
-**Usage:** `/rg flag region-identifier damage-activator 0.5,[CANCEL_DAMAGE],[TELEPORT]here,[MESSAGE]&cYou failed! Try again.`
+**Usage:** `/rg flag region-identifier damage-activator 0.5;[CANCEL_DAMAGE];[TELEPORT]here;[MESSAGE]&cYou failed! Try again.`
 ## `disable-shield` 🛡️ (BETA - Might have bugs)
 Prevents player from using shield to block attacks and sends a message to player.
 
@@ -505,7 +506,7 @@ Prevents player from unequipping armor and sends a message to player.
 Execute some actions when player receives damage from void. (Useful for void teleport or similar)
 
 **Format:**\
-`Action1,Action2,Action3,etc`
+`Action1;Action2;Action3;etc`
 
 **Input:**\
 `Action` All actions that will be executed.
@@ -520,7 +521,7 @@ Execute some actions when player receives damage from void. (Useful for void tel
 `[TELEPORT]here` Teleports player to location.\
 Supports `world,x,y,z,yaw,pitch` and `here`.
 
-**Usage:** `/rg flag region-identifier void-action [CANCEL_DAMAGE],[TELEPORT]here,[MESSAGE]&aBoom! You are in spawn again.`
+**Usage:** `/rg flag region-identifier void-action [CANCEL_DAMAGE];[TELEPORT]here;[MESSAGE]&aBoom! You are in spawn again.`
 ## `disable-bed` 🛏️
 Prevents player from right clicking bed and sends a message to player.
 
@@ -535,13 +536,13 @@ Multiplies experience obtained by players obtained naturally.
 ⚠️ **This only affects experience obtained naturally from mining ores, using furnaces, etc..**
 
 **Format:**\
-`Permission1=Multiplier,Permission2=Multiplier,default=Multiplier`
+`Permission1=Multiplier;Permission2=Multiplier;default=Multiplier`
 
 **Input:**\
 `Permission` Permission required to get specific multiplier. If `default` no permission is required.\
 `Multiplier` Multiplier to apply if player has the permission.\
 
-**Usage:** `/rg flag region-identifier natural-exp-multiplier permission.mvp=2.5,permission.vip=2,default=1.2`
+**Usage:** `/rg flag region-identifier natural-exp-multiplier permission.mvp=2.5;permission.vip=2;default=1.2`
 ## `custom-death-message` ☠️
 Set custom death message if player dies in a region.
 
