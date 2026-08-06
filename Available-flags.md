@@ -6,7 +6,7 @@ This is the list of available flags:
 Run actions when player sneaks.
 
 **Actions:**\
-[All available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)
+[Full list of all available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)
 
 If not specified, it will be sent as message to the player.
 
@@ -17,7 +17,7 @@ For multiple commands, join them using semicolons `;`.
 Run commands when player stops sneaking.
 
 **Actions:**\
-[All available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)
+[Full list of all available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)
 
 If not specified, it will be sent as message to the player.
 
@@ -231,17 +231,15 @@ Teleports the player to desired location when the player dies.
 Run commands when player dies.\
 Commands can be executed as console, player, player chat or message to player.
 
-`[RESPAWN]` This allows forcing player's respawn (Takes at least a tick).\
-`[CONSOLE]say %username% has sneaked in a region!`\
-`[PLAYER]/me My name is %username% and this is a command!`\
-`[CHAT]Hello, my name is %username% and this is a message!`\
-`[MESSAGE]&cThis message has been send to %username%!`\
-If not specified, it will be sent as message to the player.
+**Actions:**\
+Allows [all available actions from this list](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F).\
+Includes one additional action available for this flag:\
+`[RESPAWN]` This allows forcing player's respawn (Takes at least a tick).
 
 :warning: **If [RESPAWN] is present, all commands will be executed after player respawns. (Probably, after some ticks)**
 :warning: **If you want to execute a command before player respawns add `[PRE_RESPAWN]` before the command.**
 
-For multiple commands, join them using semicolons.
+For multiple commands, join them using semicolons `;`.
 
 **Usage:** `/rg flag region-identifier command-on-death [RESPAWN];[MESSAGE]&6You just died in this region.`
 ## `disable-enderpearl-throw` 🟢
@@ -341,13 +339,13 @@ Performs action if player doesn't move in a second.
 `WarningSeconds;Message before actions;IgnoreAxisY?;Actions joined by semicolons`
 
 **Actions:**\
-[All available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)
+[Full list of all available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)
 
 **Input:**\
-`WarningSeconds` - Amount of seconds before stopping is forbidden.\
-`Warning Message` - Message to be sent each second. Supports `-e` for no message.\
-`IgnoreAxisY?` - Optional. If false, player is required to move in 3 axis. Default: true\
-`Actions joined by semicolons` - Actions to be executed.
+`WarningSeconds` Amount of seconds before stopping is forbidden.\
+`Warning Message` Message to be sent each second. Supports `-e` for no message.\
+`IgnoreAxisY?` Optional. If false, player is required to move in 3 axis. Default: true\
+`Actions joined by semicolons` Actions to be executed.
 
 **Usage:** `/rg flag region-identifier keep-moving 3;&eKeep moving or your will receive damage. Starts in &b{TIME} seconds&e!;[DAMAGE]2;[MESSAGE]&c&lKeep moving or you will receive damage!`
 ## `force-crawl` 🏊🏻
@@ -423,8 +421,8 @@ Execute some actions when player receives an spefic damage cause.
 **Actions:**\
 Supports [all available actions listed here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F) except `[DAMAGE]`.\
 Includes two additional actions available for this flag:\
-`[CANCEL_DAMAGE]` - Cancels the event (including the damage).\
-`[SET_DAMAGE]amount` - Sets the damage dealt in the event.
+`[CANCEL_DAMAGE]` Cancels the event (including the damage).\
+`[SET_DAMAGE]amount` Sets the damage dealt in the event.
 
 **Usage:** `/rg flag region-identifier damage-activator 0.5;[CANCEL_DAMAGE];[TELEPORT]here;[MESSAGE]&cYou failed! Try again.`
 ## `disable-shield` 🛡️ (BETA - Might have bugs)
@@ -497,17 +495,10 @@ Execute some actions when player receives damage from void. (Useful for void tel
 `Action1;Action2;Action3;etc`
 
 **Input:**\
-`Action` All actions that will be executed.
+`Action` All actions that will be executed joined with semicolons `;`.
 
 **Actions:**\
-`[CANCEL_DAMAGE]` Cancels the damage.\
-`[SET_DAMAGE]Double` Set player damage.\
-`[SET_FALL_DISTANCE]Double` Set current player fall distance.\
-`[CONSOLE]Command` Execute command as console.\
-`[PLAYER]Command` Execute command as player.\
-`[MESSAGE]Message` Sends a message to the player.\
-`[TELEPORT]here` Teleports player to location.\
-Supports `world,x,y,z,yaw,pitch` and `here`.
+[Full list of all available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)
 
 **Usage:** `/rg flag region-identifier void-action [CANCEL_DAMAGE];[TELEPORT]here;[MESSAGE]&aBoom! You are in spawn again.`
 ## `disable-bed` 🛏️
@@ -571,77 +562,77 @@ Sends a message to the player.\
 ## `[DAMAGE]`
 Causes damage to player.\
 **Format:** `[DAMAGE]amount`\
-`amount` - The amount of damage dealt to player.\
+`amount` The amount of damage dealt to player.\
 **Example:** `[DAMAGE]5`
 ## `[POTION_EFFECT]`
 Gives potion effect to player.\
 **⚠️ Make sure you use a valid effect for your server version!**\
 **Format:** `[POTION_EFFECT]type,ticks,amplifier`\
-`type` - The amount of damage dealt to player. [Full list here!](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html)\
-`ticks` - Duration for the effect in ticks.\
-`amplifier` - The amplifier for effect. (Real level is amplifier + 1)\
+`type` The amount of damage dealt to player. [Full list here!](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html)\
+`ticks` Duration for the effect in ticks.\
+`amplifier` The amplifier for effect. (Real level is amplifier + 1)\
 **Example:** `[POTION_EFFECT]SPEED,60,0`
 ## `[TELEPORT]`
 Teleports player to desired location.\
 **Format:** `[TELEPORT]location`\
-`location` - Can be `here` or `world,x,y,z,yaw,pitch`.\
+`location` Can be `here` or `world,x,y,z,yaw,pitch`.\
 **Example:** `[TELEPORT]here`
 ## `[SET_FALL_DAMAGE]`
 Set player fall damage.\
 **Format:** `[SET_FALL_DAMAGE]damage`\
-`damage` - Amount of damage to take when landing.\
+`damage` Amount of damage to take when landing.\
 **Example:** `[SET_FALL_DAMAGE]2.5`
 ## `[VELOCITY]`
 Set player velocity.\
 **Format:** `[VELOCITY]x,y,z`\
-`x,y,z` - Values for the vector to apply.\
+`x,y,z` Values for the vector to apply.\
 **Example:** `[VELOCITY]0,2,0`
 ## `[LAUNCH]`
 Launch player in the direction it's lookint at.\
 **Format:** `[LAUNCH]value`\
-`value` - Value to multiply player direction.\
+`value` Value to multiply player direction.\
 **Example:** `[LAUNCH]2`
 ## `[CLEAR_EFFECTS]`
 Clears target effects from player.\
 **Format:** `[CLEAR_EFFECTS]effects`\
-`effects` - Can be `ALL`, `GOOD`, `BAD` or [PotionEffectType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html) joined with commas.\
+`effects` Can be `ALL`, `GOOD`, `BAD` or [PotionEffectType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html) joined with commas.\
 **Example:** `[CLEAR_EFFECTS]ALL` or `[CLEAR_EFFECTS]SPEED,JUMP_BOOST`
 ## `[FORCE_SPIN]`
 Force player yaw and pitch.\
 **Format:** `[FORCE_SPIN]yaw,pitch`\
-`yaw` - Yaw to set to the player. Can be `null` to ignore.\
-`pitch` - Pitch to set to the player. Can be `null` to ignore.\
+`yaw` Yaw to set to the player. Can be `null` to ignore.\
+`pitch` Pitch to set to the player. Can be `null` to ignore.\
 **Example:** `[FORCE_SPIN]1.5,2.5`
 ## `[EXPLOSION]`
 Creates an explosion in player location.\
 **⚠️ Explosion doesn't break blocks or creates fire.**\
 **Format:** `[EXPLOSION]power`\
-`power` - Power for the explosion.\
+`power` Power for the explosion.\
 **Example:** `[EXPLOSION]power`
 ## `[CLEAR_INVENTORY]`
 Clears player inventory.\
 **Format:** `[CLEAR_INVENTORY]clearArmor`\
-`clearArmor` - Can be `true` or `false` to clear armor too.\
+`clearArmor` Can be `true` or `false` to clear armor too.\
 **Example:** `[CLEAR_INVENTORY]true`
 ## `[PLAY_SOUND]`
 Play sound to player.\
 **⚠️ Make sure you use a valid sound for your server version!**\
 **Format:** `[PLAY_SOUND]sound,volume,pitch`\
-`sound` - Sound to play. Full list of [Available Sounds](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html).\
-`volume` - Volume for the sound.\
-`pitch` - Pitch for the sound.\
+`sound` Sound to play. Full list of [Available Sounds](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html).\
+`volume` Volume for the sound.\
+`pitch` Pitch for the sound.\
 **Example:** `[PLAY_SOUND]LEVEL_UP,1,1`
 ## `[PLAY_CUSTOM_SOUND]`
 Play custom sound for player.\
 **Format:** `[PLAY_SOUND]sound,volume,pitch`\
-`sound` - Sound to play, can be custom using internal sound name.\
-`volume` - Volume for the sound.\
-`pitch` - Pitch for the sound.\
+`sound` Sound to play, can be custom using internal sound name.\
+`volume` Volume for the sound.\
+`pitch` Pitch for the sound.\
 **Example:** `[PLAY_CUSTOM_SOUND]custom.sound.name,1,1`
 ## `[IGNITE]`
 Set player on fire for X ticks.\
 **Format:** `[IGNITE]ticks`\
-`ticks` - Fire duration in ticks.\
+`ticks` Fire duration in ticks.\
 **Example:** `[IGNITE]100`
 ## `[EXTINGUISH]`
 Extinguishes fire from player.\
@@ -649,7 +640,7 @@ Extinguishes fire from player.\
 ## `[FREEZE]`
 Gives freeze effect for X ticks.\
 **Format:** `[FREEZE]ticks`\
-`ticks` - Freeze duration in ticks.\
+`ticks` Freeze duration in ticks.\
 **Example:** `[FREEZE]100`
 ## `[CLEAR_FREEZE]`
 Clears freeze effect.\
