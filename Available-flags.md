@@ -3,13 +3,29 @@ Some of them are good for lobbies, spawns, events or even minigames!
 
 This is the list of available flags:
 ## `command-on-sneak` 🧎🏻‍♂️‍➡️
-Run commands when player sneaks.\
-Commands can be executed as console, player, player chat or message to player.
+Run actions when player sneaks.
 
+Available actions:\
 `[CONSOLE]say %username% has sneaked in a region!`\
 `[PLAYER]/me My name is %username% and this is a command!`\
 `[CHAT]Hello, my name is %username% and this is a message!`\
 `[MESSAGE]&cThis message has been send to %username%!`\
+`[DAMAGE]amount` - Causes damage to player.\
+`[POTION_EFFECT]` - \
+`[TELEPORT]!` - \
+`[SET_FALL_DAMAGE]` - \
+`[VELOCITY]` - \
+`[LAUNCH]` - \
+`[CLEAR_EFFECTS]` - \
+`[FORCE_SPIN]` - \
+`[EXPLOSION]` - \
+`[CLEAR_INVENTORY]` - Clears player inventory. \
+`[PLAY_SOUND]sound,volume,pitch` - Play sound for player.\
+`[PLAY_CUSTOM_SOUND]sound,volume,pitch` - Play custom sound for player.\
+`[IGNITE]ticks` - Set player on fire for X ticks.\
+`[EXTINGUISH]` - Extinguishes fire from player.\
+`[FREEZE]ticks` - Gives freeze effect for X ticks.\
+`[CLEAR_FREEZE]` - Clears freeze effect.\
 If not specified, it will be sent as message to the player.
 
 For multiple commands, join them using semicolons.
@@ -564,3 +580,46 @@ Supports `-e` to not send any message.
 
 ## `exit-condition` ⛩️
 [More information about exit conditions in this guide.](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Entry-&-Exit-Conditions)
+
+# Available actions ⚔️
+These actions are available in some flags when specified.
+
+## `[CONSOLE]`
+Executes a command as console.\
+**Example:** `[CONSOLE]say %username% has sneaked in a region!`
+## `[PLAYER]`
+Executes a command as player.\
+**Example:** `[PLAYER]/me My name is %username% and this is a command!`
+## `[CHAT]`
+Sends a message as player.\
+**Example:** `[CHAT]Hello, my name is %username% and this is a message!`
+## `[MESSAGE]`
+Sends a message to the player.\
+**Example:** `[MESSAGE]&cThis message has been send to %username%!`
+## `[DAMAGE]`
+Causes damage to player.\
+**Format:** `[DAMAGE]amount`
+`amount` - The amount of damage dealt to player.\
+**Example:** `[DAMAGE]5`
+## `[POTION_EFFECT]`
+Sends a message to the player.\
+**Format:** `[DAMAGE]amount`
+`amount` - The amount of damage dealt to player.\
+**Example:** `[POTION_EFFECT]` - \
+## `[MESSAGE]`
+Sends a message to the player.\
+**Example:** `[TELEPORT]!` - \
+`[SET_FALL_DAMAGE]` - \
+`[VELOCITY]` - \
+`[LAUNCH]` - \
+`[CLEAR_EFFECTS]` - \
+`[FORCE_SPIN]` - \
+`[EXPLOSION]` - \
+`[CLEAR_INVENTORY]` - Clears player inventory. \
+`[PLAY_SOUND]sound,volume,pitch` - Play sound for player.\
+`[PLAY_CUSTOM_SOUND]sound,volume,pitch` - Play custom sound for player.\
+`[IGNITE]ticks` - Set player on fire for X ticks.\
+`[EXTINGUISH]` - Extinguishes fire from player.\
+`[FREEZE]ticks` - Gives freeze effect for X ticks.\
+`[CLEAR_FREEZE]` - Clears freeze effect.\
+
