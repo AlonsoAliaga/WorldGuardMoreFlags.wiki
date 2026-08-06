@@ -5,6 +5,7 @@ This is the list of available flags:
 ## `command-on-sneak` 🧎🏻‍♂️‍➡️
 Run actions when player sneaks.
 
+**Actions:**\
 [All available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)
 
 If not specified, it will be sent as message to the player.
@@ -15,6 +16,7 @@ For multiple commands, join them using semicolons `;`.
 ## `command-on-release-sneak` 🚶🏻‍♂️‍➡️
 Run commands when player stops sneaking.
 
+**Actions:**\
 [All available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)
 
 If not specified, it will be sent as message to the player.
@@ -408,7 +410,7 @@ Supports `-e` to not send any message.
 
 **Usage:** `/rg flag region-identifier disable-held-slot-change &cYou cannot change held slot here.`
 ## `damage-activator` 💢
-Execute some actions when player receives an spefic damage casue.
+Execute some actions when player receives an spefic damage cause.
 
 **Format:**\
 `MinDamage,DamageCauses?,Actions`
