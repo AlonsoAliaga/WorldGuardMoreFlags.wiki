@@ -5,43 +5,21 @@ This is the list of available flags:
 ## `command-on-sneak` 🧎🏻‍♂️‍➡️
 Run actions when player sneaks.
 
-Available actions:\
-`[CONSOLE]say %username% has sneaked in a region!`\
-`[PLAYER]/me My name is %username% and this is a command!`\
-`[CHAT]Hello, my name is %username% and this is a message!`\
-`[MESSAGE]&cThis message has been send to %username%!`\
-`[DAMAGE]amount` - Causes damage to player.\
-`[POTION_EFFECT]` - \
-`[TELEPORT]!` - \
-`[SET_FALL_DAMAGE]` - \
-`[VELOCITY]` - \
-`[LAUNCH]` - \
-`[CLEAR_EFFECTS]` - \
-`[FORCE_SPIN]` - \
-`[EXPLOSION]` - \
-`[CLEAR_INVENTORY]` - Clears player inventory. \
-`[PLAY_SOUND]sound,volume,pitch` - Play sound for player.\
-`[PLAY_CUSTOM_SOUND]sound,volume,pitch` - Play custom sound for player.\
-`[IGNITE]ticks` - Set player on fire for X ticks.\
-`[EXTINGUISH]` - Extinguishes fire from player.\
-`[FREEZE]ticks` - Gives freeze effect for X ticks.\
-`[CLEAR_FREEZE]` - Clears freeze effect.\
+[All available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)
+
 If not specified, it will be sent as message to the player.
 
-For multiple commands, join them using semicolons.
+For multiple commands, join them using semicolons `;`.
 
 **Usage:** `/rg flag region-identifier command-on-sneak [MESSAGE]&6You sneaked in this region. You will be send to spawn!;[CONSOLE]spawn %username%`
 ## `command-on-release-sneak` 🚶🏻‍♂️‍➡️
-Run commands when player stops sneaking.\
-Commands can be executed as console, player, player chat or message to player.
+Run commands when player stops sneaking.
 
-`[CONSOLE]say %username% has sneaked in a region!`\
-`[PLAYER]/me My name is %username% and this is a command!`\
-`[CHAT]Hello, my name is %username% and this is a message!`\
-`[MESSAGE]&cThis message has been send to %username%!`\
+[All available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)
+
 If not specified, it will be sent as message to the player.
 
-For multiple commands, join them using semicolons.
+For multiple commands, join them using semicolons `;`.
 
 **Usage:** `/rg flag region-identifier command-on-release-sneak [MESSAGE]&6You released sneak in this region. You will be send to spawn!;[CONSOLE]spawn %username%`
 ## `teleport-on-sneak` 🧎🏻‍♂️‍➡️
@@ -361,17 +339,13 @@ Performs action if player doesn't move in a second.
 `WarningSeconds;Message before actions;IgnoreAxisY?;Actions joined by semicolons`
 
 **Actions:**\
-`[DAMAGE]amount` Deals the amount of damage specified.\
-`[CONSOLE]command` Performs command as console.\
-`[PLAYER]command` Performs command as player.\
-`[POTION_EFFECT]type,ticks,amplifier` Adds potion effects to player. [Available potion types](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionEffectType.html)\
-`[MESSAGE]message` Sends message to player.
+[All available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)
 
 **Input:**\
-`WarningSeconds` Amount of seconds before stopping is forbidden.\
-`Warning Message` Message to be sent each second. Supports `-e` for no message.\
-`IgnoreAxisY?` Optional. If false, player is required to move in 3 axis. Default: true\
-`Actions joined by semicolons` Actions to be executed.
+`WarningSeconds` - Amount of seconds before stopping is forbidden.\
+`Warning Message` - Message to be sent each second. Supports `-e` for no message.\
+`IgnoreAxisY?` - Optional. If false, player is required to move in 3 axis. Default: true\
+`Actions joined by semicolons` - Actions to be executed.
 
 **Usage:** `/rg flag region-identifier keep-moving 3;&eKeep moving or your will receive damage. Starts in &b{TIME} seconds&e!;[DAMAGE]2;[MESSAGE]&c&lKeep moving or you will receive damage!`
 ## `force-crawl` 🏊🏻
@@ -390,7 +364,7 @@ Multiplies damage checking the cause.
 `DamageCause1,DamageCause2=MultiplierValue`
 
 **Input:**\
-`DamageCause` Damage cause to be multiplied. [Full list here.](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html)\
+`DamageCause` Damage cause to be multiplied. [Full list of Damage Causes here.](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html)\
 `MultiplierValue` Double. Multiplier value for the received damage.
 
 You can also use `ALL` as DamageCause to multiply all damages.
@@ -403,7 +377,7 @@ Following example will multiply damage from projectiles and fire by 2.0 and the 
 Multiplies the jump force when player jumps.
 
 ⚠️ **Available only using latest versions of Paper.**\
-⚠️ **Do not use with `knockback` flag as it will bug.**
+⚠️ **Do not use with `knockback` flag or it will bug.**
 
 **Input:**\
 `Double` The amount to multiply the force.
@@ -445,14 +419,10 @@ Execute some actions when player receives an spefic damage casue.
 `Actions` All actions that will be executed.
 
 **Actions:**\
-`[CANCEL_DAMAGE]` Cancels the damage.\
-`[SET_DAMAGE]Double` Set player damage.\
-`[SET_FALL_DISTANCE]Double` Set current player fall distance.\
-`[CONSOLE]Command` Execute command as console.\
-`[PLAYER]Command` Execute command as player.\
-`[MESSAGE]Message` Sends a message to the player.\
-`[TELEPORT]here` Teleports player to location.\
-Supports `world,x,y,z,yaw,pitch` and `here`.
+Supports [all available actions listed here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F) except `[DAMAGE]`.\
+Includes two additional actions available for this flag:\
+`[CANCEL_DAMAGE]` - Cancels the event (including the damage).\
+`[SET_DAMAGE]amount` - Sets the damage dealt in the event.
 
 **Usage:** `/rg flag region-identifier damage-activator 0.5;[CANCEL_DAMAGE];[TELEPORT]here;[MESSAGE]&cYou failed! Try again.`
 ## `disable-shield` 🛡️ (BETA - Might have bugs)
@@ -624,7 +594,7 @@ Set player velocity.\
 **Format:** `[VELOCITY]x,y,z`\
 `x,y,z` - Values for the vector to apply.\
 **Example:** `[VELOCITY]0,2,0`
-## `[LAUNCH]` -
+## `[LAUNCH]`
 Launch player in the direction it's lookint at.\
 **Format:** `[LAUNCH]value`\
 `value` - Value to multiply player direction.\
@@ -666,7 +636,7 @@ Play custom sound for player.\
 `volume` - Volume for the sound.\
 `pitch` - Pitch for the sound.\
 **Example:** `[PLAY_CUSTOM_SOUND]custom.sound.name,1,1`
-## `[IGNITE]` - 
+## `[IGNITE]`
 Set player on fire for X ticks.\
 **Format:** `[IGNITE]ticks`\
 `ticks` - Fire duration in ticks.\
