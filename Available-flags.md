@@ -598,28 +598,87 @@ Sends a message to the player.\
 **Example:** `[MESSAGE]&cThis message has been send to %username%!`
 ## `[DAMAGE]`
 Causes damage to player.\
-**Format:** `[DAMAGE]amount`
+**Format:** `[DAMAGE]amount`\
 `amount` - The amount of damage dealt to player.\
 **Example:** `[DAMAGE]5`
 ## `[POTION_EFFECT]`
-Sends a message to the player.\
-**Format:** `[DAMAGE]amount`
-`amount` - The amount of damage dealt to player.\
-**Example:** `[POTION_EFFECT]` - \
-## `[MESSAGE]`
-Sends a message to the player.\
-**Example:** `[TELEPORT]!` - \
-`[SET_FALL_DAMAGE]` - \
-`[VELOCITY]` - \
-`[LAUNCH]` - \
-`[CLEAR_EFFECTS]` - \
-`[FORCE_SPIN]` - \
-`[EXPLOSION]` - \
-`[CLEAR_INVENTORY]` - Clears player inventory. \
-`[PLAY_SOUND]sound,volume,pitch` - Play sound for player.\
-`[PLAY_CUSTOM_SOUND]sound,volume,pitch` - Play custom sound for player.\
-`[IGNITE]ticks` - Set player on fire for X ticks.\
-`[EXTINGUISH]` - Extinguishes fire from player.\
-`[FREEZE]ticks` - Gives freeze effect for X ticks.\
-`[CLEAR_FREEZE]` - Clears freeze effect.\
-
+Gives potion effect to player.\
+**⚠️ Make sure you use a valid effect for your server version!**\
+**Format:** `[POTION_EFFECT]type,ticks,amplifier`\
+`type` - The amount of damage dealt to player. [Full list here!](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html)\
+`ticks` - Duration for the effect in ticks.\
+`amplifier` - The amplifier for effect. (Real level is amplifier + 1)\
+**Example:** `[POTION_EFFECT]SPEED,60,0`
+## `[TELEPORT]`
+Teleports player to desired location.\
+**Format:** `[TELEPORT]location`\
+`location` - Can be `here` or `world,x,y,z,yaw,pitch`.\
+**Example:** `[TELEPORT]here`
+## `[SET_FALL_DAMAGE]`
+Set player fall damage.\
+**Format:** `[SET_FALL_DAMAGE]damage`\
+`damage` - Amount of damage to take when landing.\
+**Example:** `[SET_FALL_DAMAGE]2.5`
+## `[VELOCITY]`
+Set player velocity.\
+**Format:** `[VELOCITY]x,y,z`\
+`x,y,z` - Values for the vector to apply.\
+**Example:** `[VELOCITY]0,2,0`
+## `[LAUNCH]` -
+Launch player in the direction it's lookint at.\
+**Format:** `[LAUNCH]value`\
+`value` - Value to multiply player direction.\
+**Example:** `[LAUNCH]2`
+## `[CLEAR_EFFECTS]`
+Clears target effects from player.\
+**Format:** `[CLEAR_EFFECTS]effects`\
+`effects` - Can be `ALL`, `GOOD`, `BAD` or [PotionEffectType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html) joined with commas.\
+**Example:** `[CLEAR_EFFECTS]ALL` or `[CLEAR_EFFECTS]SPEED,JUMP_BOOST`
+## `[FORCE_SPIN]`
+Force player yaw and pitch.\
+**Format:** `[FORCE_SPIN]yaw,pitch`\
+`yaw` - Yaw to set to the player. Can be `null` to ignore.\
+`pitch` - Pitch to set to the player. Can be `null` to ignore.\
+**Example:** `[FORCE_SPIN]1.5,2.5`
+## `[EXPLOSION]`
+Creates an explosion in player location.\
+**⚠️ Explosion doesn't break blocks or creates fire.**\
+**Format:** `[EXPLOSION]power`\
+`power` - Power for the explosion.\
+**Example:** `[EXPLOSION]power`
+## `[CLEAR_INVENTORY]`
+Clears player inventory.\
+**Format:** `[CLEAR_INVENTORY]clearArmor`\
+`clearArmor` - Can be `true` or `false` to clear armor too.\
+**Example:** `[CLEAR_INVENTORY]true`
+## `[PLAY_SOUND]`
+Play sound to player.\
+**⚠️ Make sure you use a valid sound for your server version!**\
+**Format:** `[PLAY_SOUND]sound,volume,pitch`\
+`sound` - Sound to play. Full list of [Available Sounds](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html).\
+`volume` - Volume for the sound.\
+`pitch` - Pitch for the sound.\
+**Example:** `[PLAY_SOUND]LEVEL_UP,1,1`
+## `[PLAY_CUSTOM_SOUND]`
+Play custom sound for player.\
+**Format:** `[PLAY_SOUND]sound,volume,pitch`\
+`sound` - Sound to play, can be custom using internal sound name.\
+`volume` - Volume for the sound.\
+`pitch` - Pitch for the sound.\
+**Example:** `[PLAY_CUSTOM_SOUND]custom.sound.name,1,1`
+## `[IGNITE]` - 
+Set player on fire for X ticks.\
+**Format:** `[IGNITE]ticks`\
+`ticks` - Fire duration in ticks.\
+**Example:** `[IGNITE]100`
+## `[EXTINGUISH]`
+Extinguishes fire from player.\
+**Example:** `[EXTINGUISH]`
+## `[FREEZE]`
+Gives freeze effect for X ticks.\
+**Format:** `[FREEZE]ticks`\
+`ticks` - Freeze duration in ticks.\
+**Example:** `[FREEZE]100`
+## `[CLEAR_FREEZE]`
+Clears freeze effect.\
+**Example:** `[CLEAR_FREEZE]`
