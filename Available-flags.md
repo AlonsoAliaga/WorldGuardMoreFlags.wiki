@@ -638,6 +638,38 @@ Modifies used durability when using a tool.
 `multiplier` The amount to multiply the damage taken by the tool. Set to zero to prevent damage.
 
 **Usage:** `/rg flag region-identifier item-durability DIAMOND_AXE,IRON_AXE=0;endsWith:_PICKAXE=1;ALL=5`
+## `action-on-entry` 🔁
+Execute actions when player enters a region.
+
+> [!CAUTION]
+> ⛔ **Be careful when combining with other flags.**
+
+**Format:**\
+`Action1;Action2;Action3;etc`
+
+**Input:**\
+`Action` All actions that will be executed joined with semicolons `;`.
+
+**Actions:**\
+[Full list of all available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)
+
+**Usage:** `/rg flag region-identifier action-on-entry [TELEPORT]here;[MESSAGE]&aYou joined this region!`
+## `action-on-exit` 🔁
+Execute actions when player leaves a region.
+
+> [!CAUTION]
+> ⛔ **Be careful when combining with other flags.**
+
+**Format:**\
+`Action1;Action2;Action3;etc`
+
+**Input:**\
+`Action` All actions that will be executed joined with semicolons `;`.
+
+**Actions:**\
+[Full list of all available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)
+
+**Usage:** `/rg flag region-identifier action-on-exit [TELEPORT]here;[MESSAGE]&aYou left this region!`
 ## `entry-condition` 🏠
 [More information about entry conditions in this guide.](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Entry-&-Exit-Conditions)
 
