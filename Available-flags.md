@@ -43,7 +43,8 @@ Teleports the player to desired location when the player stops sneaking.
 ## `teleport-on-jump` 🤾🏻
 Teleports the player to desired location when the player jumps.
 
-⚠️ **Available only using latest versions of Paper.**
+> [!WARNING]
+> ⛔ **Available only using latest versions of Paper.**
 
 **Input:**
 `here` Selects current player location.\
@@ -55,7 +56,8 @@ Allows players place only specified materials or receive a message.\
 You can add many conditions, however only the first message of all conditions\
 will be sent to the player if match is not found.
 
-**⚠️ This is overriden by `deny-block-place` flag if present.**
+> [!IMPORTANT]
+> ⛔ **This will override any `deny-block-place` flag if present.**
 
 **Format:**\
 `material,material2,material3=ErrorMessage`
@@ -68,6 +70,9 @@ will be sent to the player if match is not found.
 **Usage:** `/rg flag region-identifier allow-block-place OBSIDIAN,endsWith:WOOL=&cYou cannot place this block here.`
 ## `deny-block-place` 🔲
 Prevents players from breaking specified materials and receive a message.
+
+> [!WARNING]
+> ⛔ **This is overriden by `allow-block-place` flag if present.**
 
 **Format:**\
 `material,material2,material3=ErrorMessage`
@@ -85,7 +90,8 @@ Allows players place only specified materials or receive a message.\
 You can add many conditions, however only the first message of all conditions\
 will be sent to the player if match is not found.
 
-**⚠️ This is overriden by `deny-block-break` flag if present.**
+> [!IMPORTANT]
+> ⛔ **This will override any `deny-block-break` flag if present.**
 
 **Format:**\
 `material,material2,material3=ErrorMessage`
@@ -98,6 +104,9 @@ will be sent to the player if match is not found.
 **Usage:** `/rg flag region-identifier allow-block-break OBSIDIAN,endsWith:WOOL=&cYou cannot break this block here.`
 ## `deny-block-break` 🔳
 Prevents players from breaking specified materials and receive a message.
+
+> [!WARNING]
+> ⛔ **This is overriden by `allow-block-break` flag if present.**
 
 **Format:**\
 `material,material2,material3=ErrorMessage`
@@ -272,8 +281,8 @@ Supports `-e` to not send any message.
 ## `clear-chat-on-entry` 📄
 Clears player chat when entering a region.
 
-**⚠️ This will generate specified amount of lines with random colors (empty content)\
-to prevent some mods to group them like** `Empty line [x25]`
+> [!WARNING]
+> ⛔ **This will generate specified amount of lines with random colors (empty content) to prevent some mods to group them like** `Empty line [x25]`
 
 **Input:**\
 Amount of lines to be sent to the player.
@@ -310,7 +319,8 @@ Supports `-e` to not send any message.
 ## `disable-jump` 🤸🏻 (Paper only)
 Prevents player from jumping and sends a message to player.
 
-⚠️ **Available only using latest versions of Paper.**
+> [!WARNING]
+> ⛔ **Available only using latest versions of Paper.**
 
 **Input:**\
 Message to be sent to the player.\
@@ -354,7 +364,8 @@ Performs action if player doesn't move in a second.
 ## `force-crawl` 🏊🏻
 Force player to crawl and sends a message.
 
-⚠️ **Requires [GSit](www.spigotmc.org/resources/62325/) plugin to work. Without it, it will NOT work.**
+> [!WARNING]
+> ⛔ **Requires [GSit](www.spigotmc.org/resources/62325/) plugin to work. Without it, it will NOT work.**
 
 **Input:**\
 `Message` Message sent when player start crawling. Supports `-e` for no message.
@@ -379,8 +390,9 @@ Following example will multiply damage from projectiles and fire by 2.0 and the 
 ## `jump-multiplier` 🤾🏻
 Multiplies the jump force when player jumps.
 
-⚠️ **Available only using latest versions of Paper.**\
-⚠️ **Do not use with `knockback` flag or it will bug.**
+> [!WARNING]
+> ⛔ **Available only using latest versions of Paper.**\
+> ⛔ **Do not use with `knockback` flag or it will bug.**
 
 **Input:**\
 `Double` The amount to multiply the force.
@@ -389,7 +401,8 @@ Multiplies the jump force when player jumps.
 ## `size-multiplier` 💪🏻
 Increases size of the player with the new attribute called SCALE and sends message.
 
-⚠️ **Available only using latest versions of Spigot/Paper. (1.20.5+)**
+> [!WARNING]
+> ⛔ **Available only using latest versions of Spigot/Paper. Requires at least 1.20.5 or newer!**
 
 **Format:**\
 `SizeValue;IncreaseMessage;DecreaseMessage`
@@ -403,7 +416,8 @@ Increases size of the player with the new attribute called SCALE and sends messa
 ## `disable-held-slot-change` 🫲🏻
 Prevents player from changing held slot from hot bar and sends a message to player.
 
-⚠️ **THIS FLAG DOES NOT PREVENT PLAYERS FROM CHANGING ITEM BY USING THE MOUSE OR DROPPING.**
+> [!CAUTION]
+> ⛔ **THIS FLAG DOES NOT PREVENT PLAYERS FROM CHANGING ITEM BY USING THE MOUSE OR DROPPING.**
 
 **Input:**\
 Message to be sent to the player.\
@@ -414,7 +428,7 @@ Supports `-e` to not send any message.
 Execute some actions when player receives an spefic damage cause.
 
 **Format:**\
-`MinDamage,DamageCauses?,Actions`
+`MinDamage;DamageCauses?;Actions`
 
 **Input:**\
 `MinDamage` Minimum damage to active the actions.\
@@ -431,7 +445,8 @@ Includes two additional actions available for this flag:\
 ## `disable-shield` 🛡️ (BETA - Might have bugs)
 Prevents player from using shield to block attacks and sends a message to player.
 
-⚠️ **Available only using latest versions of Minecraft.**
+> [!WARNING]
+> ⛔ **Available only using latest versions of Minecraft. Not available for 1.11.1 and older.**
 
 **Input:**\
 Message to be sent to the player.\
@@ -441,7 +456,8 @@ Supports `-e` to not send any message.
 ## `disable-totem` 🚑
 Prevents player from using totems to resurrect and sends a message to player.
 
-⚠️ **Available only using latest versions of Minecraft.**
+> [!WARNING]
+> ⛔ **Available only using latest versions of Minecraft. Not availabe for 1.10.x and older.**
 
 **Input:**\
 Message to be sent to the player.\
@@ -451,8 +467,11 @@ Supports `-e` to not send any message.
 ## `disable-exp-gain` 🟡
 Prevents player from gaining experience and sends a message to player.
 
-⚠️ **Players might still gain exp if plugins force setting player experience.**
-⚠️ **This only affects experience obtained naturally from mining ores, using furnaces, etc..**
+> [!WARNING]
+> ⛔ **Players might still gain exp if plugins force setting player experience.**
+
+> [!IMPORTANT]
+> ⛔ **This only affects experience obtained naturally from mining ores, using furnaces, etc..**
 
 **Input:**\
 Message to be sent to the player.\
@@ -462,7 +481,8 @@ Supports `-e` to not send any message.
 ## `disable-armor-equip` 🥼🧥
 Prevents player from equipping armor and sends a message to player.
 
-⚠️ **Players might still be able to bypass this check using bugs or other plugins.**
+> [!WARNING]
+> ⛔ **Players might still be able to bypass this check using bugs or other plugins.**
 
 **Format:**\
 `ArmorType,Material=Message`
@@ -478,7 +498,8 @@ Prevents player from equipping armor and sends a message to player.
 ## `disable-armor-unequip` 🧥
 Prevents player from unequipping armor and sends a message to player.
 
-⚠️ **Players might still be able to bypass this check using bugs or other plugins.**
+> [!WARNING]
+> ⛔ **Players might still be able to bypass this check using bugs or other plugins.**
 
 **Format:**\
 `ArmorType,Material=Message`
@@ -492,6 +513,24 @@ Prevents player from unequipping armor and sends a message to player.
 
 **Usage:** `/rg flag region-identifier disable-armor-unequip CHESPLATE=&cYou cannot unequip chestplates here;ALL=&cYou cannot unequip armor here.`
 ## `void-action` 🕳️
+Execute some actions when player receives damage from void. (Useful for void teleport or similar)
+
+> [!WARNING]
+> ⛔ **This flag must be added to `__global__` region.**\
+> ❓ **Why? Because player will not receive VOID damage unless it is 64 blocks below lowest buildable area and no regions can be placed there.**\
+> ➕ Additionally, this way it affects the whole world void.
+
+**Format:**\
+`Action1;Action2;Action3;etc`
+
+**Input:**\
+`Action` All actions that will be executed joined with semicolons `;`.
+
+**Actions:**\
+[Full list of all available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)
+
+**Usage:** `/rg flag region-identifier void-action [CANCEL_DAMAGE];[TELEPORT]here;[MESSAGE]&aBoom! You are in spawn again.`
+## `action-repeater` 🔁
 Execute some actions when player receives damage from void. (Useful for void teleport or similar)
 
 **Format:**\
@@ -515,7 +554,8 @@ Supports `-e` to not send any message.
 ## `natural-exp-multiplier` 🟢
 Multiplies experience obtained by players obtained naturally.
 
-⚠️ **This only affects experience obtained naturally from mining ores, using furnaces, etc..**
+> [!IMPORTANT]
+> ⛔ **This only affects experience obtained naturally from mining ores, using furnaces, etc..**
 
 **Format:**\
 `Permission1=Multiplier;Permission2=Multiplier;default=Multiplier`
@@ -569,11 +609,12 @@ Causes damage to player.\
 **Example:** `[DAMAGE]5`
 ## `[POTION_EFFECT]`
 Gives potion effect to player.\
-**⚠️ Make sure you use a valid effect for your server version!**\
+> [!IMPORTANT]
+> ⛔ **Make sure you use a valid effect for your server version!**\
 **Format:** `[POTION_EFFECT]type,ticks,amplifier`\
 `type` The amount of damage dealt to player. [Full list here!](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html)\
 `ticks` Duration for the effect in ticks.\
-`amplifier` The amplifier for effect. (Real level is amplifier + 1)\
+`amplifier` The amplifier for effect. (Applied level is amplifier value + 1)\
 **Example:** `[POTION_EFFECT]SPEED,60,0`
 ## `[TELEPORT]`
 Teleports player to desired location.\
@@ -608,7 +649,8 @@ Force player yaw and pitch.\
 **Example:** `[FORCE_SPIN]1.5,2.5`
 ## `[EXPLOSION]`
 Creates an explosion in player location.\
-**⚠️ Explosion doesn't break blocks or creates fire.**\
+> [!IMPORTANT]
+> ⛔ **Explosion doesn't break blocks or creates fire.**\
 **Format:** `[EXPLOSION]power`\
 `power` Power for the explosion.\
 **Example:** `[EXPLOSION]power`
