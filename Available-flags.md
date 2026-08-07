@@ -581,6 +581,63 @@ Message to be sent to the player.\
 Supports `-e` to not send any message.
 
 **Usage:** `/rg flag region-identifier disable-crop-trample &cYou cannot destroy crops here.`
+## `action-repeater` 🔁
+Execute actions every X seconds
+
+**Format:**\
+`delay=time;Action1;Action2;Action3;etc`
+
+**Input:**\
+`delay` The amount of seconds between group of actions.\
+`Action` All actions that will be executed joined with semicolons `;`.
+
+> [!NOTE]
+> **When specifying a new `delay` interval, following actions will have the specified interval.**
+
+**Actions:**\
+[Full list of all available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)
+
+**Usage:** `/rg flag region-identifier action-repeater delay=1;[POTION_EFFECT]BLINDNESS,40,0;delay=5;[DAMAGE]2`
+## `respawn-location` 🏴‍☠️
+Sets respawn location when a player dies inside a region.
+
+> [!NOTE]
+> **This can be modified by other plugins.**
+
+**Format:**\
+`Location`
+
+**Input:**\
+`Location` The target location for respawn. Supports `here`.
+
+**Usage:** `/rg flag region-identifier respawn-location here`
+## `keep-inventory` 🎾
+Sets keep inventory rule when a player dies inside a region.
+
+> [!NOTE]
+> ⚠️ **This can be modified by other plugins.**\
+> ⛔ **Setting deny will not disable the rule.**
+
+**Usage:** `/rg flag region-identifier keep-inventory allow`
+## `keep-experience` 🎾
+Sets keep experience rule when a player dies inside a region.
+
+> [!NOTE]
+> ⚠️ **This can be modified by other plugins.**\
+> ⛔ **Setting deny will not disable the rule.**
+
+**Usage:** `/rg flag region-identifier keep-experience allow`
+## `item-durability` ⚒️
+Modifies used durability when using a tool.
+
+**Format:**\
+`Material,Material=multiplier`
+
+**Input:**\
+`Material` Supports `MATERIAL`, `startsWith:`, `endsWith:` and `ALL`.\
+`multiplier` The amount to multiply the damage taken by the tool. Set to zero to prevent damage.
+
+**Usage:** `/rg flag region-identifier item-durability DIAMOND_AXE,IRON_AXE=0;endsWith:_PICKAXE=1;ALL=5`
 ## `entry-condition` 🏠
 [More information about entry conditions in this guide.](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Entry-&-Exit-Conditions)
 
