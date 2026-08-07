@@ -584,15 +584,15 @@ Supports `-e` to not send any message.
 ## `action-repeater` 🔁
 Execute actions every X seconds
 
+> [!NOTE]
+> **When specifying a new `delay` interval, following actions will have the specified interval.**
+
 **Format:**\
 `delay=time;Action1;Action2;Action3;etc`
 
 **Input:**\
 `delay` The amount of seconds between group of actions.\
 `Action` All actions that will be executed joined with semicolons `;`.
-
-> [!NOTE]
-> **When specifying a new `delay` interval, following actions will have the specified interval.**
 
 **Actions:**\
 [Full list of all available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)
