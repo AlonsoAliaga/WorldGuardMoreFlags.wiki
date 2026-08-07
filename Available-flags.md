@@ -234,7 +234,10 @@ Commands can be executed as console, player, player chat or message to player.
 **Actions:**\
 Allows [all available actions from this list](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F).\
 Includes one additional action available for this flag:\
-`[RESPAWN]` This allows forcing player's respawn (Takes at least a tick).
+`[RESPAWN]` This allows forcing player's respawn (Takes at least a tick).\
+`[REMOVE_DROPS]` Removes the drops directly from the event using `PlayerDeathEvent#getDrops().clear();`\
+`[KEEP_INVENTORY]` Set keep inventory rule for the event using `PlayerDeathEvent#setKeepInventory(true);` Can be ignored by other plugins.\
+`[KEEP_EXPERIENCE]` Removes the drops directly from the event using `PlayerDeathEvent#setKeepLevel(true);` Can be ignored by other plugins.\
 
 :warning: **If [RESPAWN] is present, all commands will be executed after player respawns. (Probably, after some ticks)**
 :warning: **If you want to execute a command before player respawns add `[PRE_RESPAWN]` before the command.**
