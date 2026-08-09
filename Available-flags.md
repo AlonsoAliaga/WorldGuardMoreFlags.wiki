@@ -653,7 +653,7 @@ Supports `-e` to not send any message.
 Execute actions when player leaves a region.
 
 > [!CAUTION]
-> ⛔ **The `[LIFE_STEAL]` flag is mandatory to run the other actions. If not present, all action will be ignored.**
+> ⛔ **The `[LIFE_STEAL]` action is mandatory to run the other actions. If not present, all action will be ignored.**
 
 **Format:**\
 `Action1;Action2;Action3;etc`
