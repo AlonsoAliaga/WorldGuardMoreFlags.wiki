@@ -438,10 +438,10 @@ Execute some actions when player receives an spefic damage cause.
 **Actions:**\
 Supports [all available actions listed here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F) except `[DAMAGE]`.\
 Includes two additional actions available for this flag:\
-`[CANCEL_DAMAGE]` Cancels the event (including the damage).\
+`[CANCEL_EVENT]` Cancels the event (including the damage).\
 `[SET_DAMAGE]amount` Sets the damage dealt in the event.
 
-**Usage:** `/rg flag region-identifier damage-activator 0.5;[CANCEL_DAMAGE];[TELEPORT]here;[MESSAGE]&cYou failed! Try again.`
+**Usage:** `/rg flag region-identifier damage-activator 0.5;[CANCEL_EVENT];[TELEPORT]here;[MESSAGE]&cYou failed! Try again.`
 ## `disable-shield` 🛡️ (BETA - Might have bugs)
 Prevents player from using shield to block attacks and sends a message to player.
 
@@ -529,7 +529,7 @@ Execute some actions when player receives damage from void. (Useful for void tel
 **Actions:**\
 [Full list of all available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)
 
-**Usage:** `/rg flag region-identifier void-action [CANCEL_DAMAGE];[TELEPORT]here;[MESSAGE]&aBoom! You are in spawn again.`
+**Usage:** `/rg flag region-identifier void-action [CANCEL_EVENT];[TELEPORT]here;[MESSAGE]&aBoom! You are in spawn again.`
 ## `action-repeater` 🔁
 Execute some actions when player receives damage from void. (Useful for void teleport or similar)
 
@@ -542,7 +542,7 @@ Execute some actions when player receives damage from void. (Useful for void tel
 **Actions:**\
 [Full list of all available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)
 
-**Usage:** `/rg flag region-identifier void-action [CANCEL_DAMAGE];[TELEPORT]here;[MESSAGE]&aBoom! You are in spawn again.`
+**Usage:** `/rg flag region-identifier void-action [CANCEL_EVENT];[TELEPORT]here;[MESSAGE]&aBoom! You are in spawn again.`
 ## `disable-bed` 🛏️
 Prevents player from right clicking bed and sends a message to player.
 
@@ -638,6 +638,45 @@ Modifies used durability when using a tool.
 `multiplier` The amount to multiply the damage taken by the tool. Set to zero to prevent damage.
 
 **Usage:** `/rg flag region-identifier item-durability DIAMOND_AXE,IRON_AXE=0;endsWith:_PICKAXE=1;ALL=5`
+## `disable-offhand-swap` 🪓
+Prevents player from swapping items in hands and sends a message to player.
+
+> [!WARNING]
+> ⛔ **This flag only prevents swaping items pressing F key. Doesn't prevent changing items using mouse.**
+
+**Input:**\
+Message to be sent to the player.
+Supports `-e` to not send any message.
+
+**Usage:** `/rg flag region-identifier disable-offhand-swap &cSwapping items here is not allowed!`
+## `life-steal` 🩸
+Execute actions when player leaves a region.
+
+> [!CAUTION]
+> ⛔ **The `[LIFE_STEAL]` flag is mandatory to run the other actions. If not present, all action will be ignored.**
+
+**Format:**\
+`Action1;Action2;Action3;etc`
+
+**Input:**\
+`Action` All actions that will be executed joined with semicolons `;`.
+
+**Actions:**\
+Supports [all available actions listed here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F) however is not recommended to use `[DAMAGE]`.
+Includes two additional actions available for this flag:\
+`[CANCEL_EVENT]` Cancels the event (life steal will still have effect).\
+`[SET_DAMAGE]amount` Sets the damage dealt in the event (doesn't affect stolen health).
+
+**Life Steal flag:**\
+`[LIFE_STEAL]percentage,cooldown,stoleMessage,cooldownMessage,readyMessage,useOriginalDamage?` Converts part of the damage into healing.\
+`percentage` Percentage of damage convert into healing. **Min:** 1 **Max:** 100\
+`cooldown` Cooldown before life steal is ready again. **Recommended:** 10\
+`stoleMessage` Message for player when life steal is success.\
+`cooldownMessage` Message for player when life steal is not ready.\
+`readyMessage` Message for player when life steal is ready.\
+`useOriginalDamage?` Should life steal be based on original damage or after `damage-multiplier` if present.
+
+**Usage:** `/rg flag region-identifier life-steal [LIFE_STEAL]20.0,5,&aYou stole &c{STOLEN} ❤&a from {TARGET}!,&cLife steal is in cooldown for &b{TIME}s&c!,&aLife steal is ready!;[PLAY_SOUND]DRINK|ENTITY_GENERIC_DRINK,1f,1f`
 ## `action-on-entry` ⬆️
 Execute actions when player enters a region.
 
