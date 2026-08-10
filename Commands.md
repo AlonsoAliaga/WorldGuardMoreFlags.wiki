@@ -14,7 +14,7 @@ Aliases available are:\
 ### Options:
 `template` Optional specified template to use as base!\
 `color` **OPTION REQUIRED!** Color for the item/set of items to give.\
-`team` Name of the team. The word `{NAME}` will be replaced. (Usually the color name)\
+`team` Name of the team to replace the word `{NAME}`. (Usually the color name)\
 `displayname` Displayname of the item. Supports `{COLOR}` and `{NAME}`.\
 `lore` Lore of the item. Supports `{COLOR}` and `{NAME}`. Diferent lines using `\n`\
 `unbreakable` _true_/_false_ Should item be unbreakable?\
@@ -26,7 +26,26 @@ Aliases available are:\
 `me` _true_/_false_ Include yourself?.
 
 ### Examples:
-`/worldguardmoreflags givearmor me ALL template=basic;color=#rrggbb;team=Blue;displayname={COLOR}&l{NAME} team;lore=&7You are in {COLOR}&l{NAME} team.,&fAttack the opposite team!,&r,&7Good luck!;unbreakable=true;enchantments=PROTECTION:1,PROTECTION_ENVIRONMENTAL:2;itemflags=ALL"
+#### `/worldguardmoreflags givearmor AlonsoAliaga ALL color=#0000ff;team=Blue;displayname={COLOR}&l{NAME} team;lore=&7You are in {COLOR}&l{NAME} team.,&fAttack the opposite team!,&r,&aGood luck!;itemflags=ALL"`
+- Example above gives AlonsoAliaga all armor parts using `basic` template with specified options.
+<img width="306" height="165" alt="image" src="https://github.com/user-attachments/assets/4401c63a-3435-48a6-8843-35802893b5fe" />
+
+#### `/worldguardmoreflags givearmor me HELMET color=#ff0000;team=Red;displayname={COLOR}&l{NAME} team;lore=&7You are in {COLOR}&l{NAME} team.,&fAttack the opposite team!,&r,&aGood luck!;unbreakable=true;itemflags=ALL"`
+- Example above gives the invoker a helmet with specified options. (Color red)
+<img width="301" height="161" alt="image" src="https://github.com/user-attachments/assets/e768fe7a-73a5-42ad-af2f-c8a90dfe7226" />
+
+#### `/worldguardmoreflags givearmor r=5 BOOTS color=#00ff00;team=Lime;displayname={COLOR}&l{NAME} team;lore=&7You are in {COLOR}&l{NAME} team.,&fAttack the opposite team!,&r,&aGood luck!;unbreakable=true;itemflags=ALL"`
+- Example above gives players in a radius of 5 boots with specified options. (Color lime)
+<img width="302" height="160" alt="image" src="https://github.com/user-attachments/assets/6fc35591-b724-4611-9ab9-4bc7a69d115e" />
+
+#### `/worldguardmoreflags givearmor r=6,me HELMET color=#ffff00;team=Yellow;displayname={COLOR}&l{NAME} team;lore=&7You are in {COLOR}&l{NAME} team.,&fAttack the opposite team!,&r,&aGood luck!;unbreakable=true;itemflags=ALL"`
+- Example above gives the invoker and players in a radius of 6 a helmet with specified options. (Color yellow)
+<img width="307" height="163" alt="image" src="https://github.com/user-attachments/assets/b11e876a-ec9a-49d8-aaf2-0be14d023d6c" />
+
+#### `/worldguardmoreflags givearmor r=7 ALL color=#6f009e;team=Purple;displayname=&fYou are {COLOR}&l{NAME} team!;unbreakable=true;itemflags=ALL"`
+- Example above gives players in a radius of 7 all armor parts with specified options. (Color purple)
+<img width="279" height="62" alt="image" src="https://github.com/user-attachments/assets/106eb81d-9b06-487f-bfbc-08080970ba1e" />
+
 ## /worldguardmoreflags debugflags <-console> <-onlyconsole>
 **Description:** Debugs flags in current player location.\
 **Permission:** worldguardmoreflags.admin
