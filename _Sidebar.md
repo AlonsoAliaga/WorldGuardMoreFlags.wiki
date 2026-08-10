@@ -2,7 +2,7 @@
 + [Resource](https://alonsoaliaga.com/WorldGuardMoreFlags)
 ## Getting started
 + [Available flags](Available-flags)
-+ [Available flags](Commands)
++ [Commands](Commands)
 + [Entry/Exit-Conditions](Entry-&-Exit-Conditions)
 ## Developer API
 + [Hook with WorldGuardMoreFlags](Developer-API)
