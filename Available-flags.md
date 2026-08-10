@@ -650,10 +650,13 @@ Supports `-e` to not send any message.
 
 **Usage:** `/rg flag region-identifier disable-offhand-swap &cSwapping items here is not allowed!`
 ## `life-steal` 🩸
-Execute actions when player leaves a region.
+Executes life steal when a player damages an entity.
 
 > [!CAUTION]
 > ⛔ **The `[LIFE_STEAL]` action is mandatory to run the other actions. If not present, all action will be ignored.**
+
+> [!WARNING]
+> ⛔ **Actions are executed only when life steal is not in cooldown and takes effect.**
 
 **Format:**\
 `Action1;Action2;Action3;etc`
