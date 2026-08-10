@@ -12,15 +12,16 @@ Aliases available are:\
 `target` Supports `me`, `playername` and radius with `r=5` (supports `r=5,me` to include you).\
 `armorpart` Available parts to give are `HELMET`, `CHESTPLATE`, `LEGGINGS`, `BOOTS` and `ALL`.\
 ### Options:
-`color` **REQUIRED!** Color for the item/set of items to give.\
-`team` .\
-`displayname` .\
-`lore` .\
-`unbreakable` .\
-`enchantments` Supports [enchantments](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html) in format `ENCHANTMENT:LEVEL` joined by commas.\
-`itemflags` .\
-`success` .\
-`sound` .\
+`template` Optional specified template to use as base!\
+`color` **OPTION REQUIRED!** Color for the item/set of items to give.\
+`team` Name of the team. The word `{NAME}` will be replaced. (Usually the color name)\
+`displayname` Displayname of the item. Supports `{COLOR}` and `{NAME}`.\
+`lore` Lore of the item. Supports `{COLOR}` and `{NAME}`. Diferent lines using `\n`\
+`unbreakable` _true_/_false_ Should item be unbreakable?\
+`enchantments` Supports [Enchantments](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html) in format `ENCHANTMENT:LEVEL` joined by commas.\
+`itemflags` Supports [ItemFlags](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemFlag.html) joined by commas. Supports `ALL`.\
+`success` Message to send to targets when receiving the items. Supports .\
+`sound` [Sound](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html) to be played for target when receiving the armor. Default is item pickup sound.\
 `force` _true_/_false_ Force armor equip? Will replace any equipped armor.\
 `me` _true_/_false_ Include yourself?.
 
