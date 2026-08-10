@@ -9,11 +9,13 @@ Aliases available are:\
 **Description:** Debugs flags in current player location.\
 **Permission:** worldguardmoreflags.mod\
 ### Format: `/worldguardmoreflags givearmor [target] [armorpart] [options]`
-`target` Supports `me`, `playername` and radius with `r=5` (supports `r=5,me` to include you).\
-`armorpart` Available parts to give are `HELMET`, `CHESTPLATE`, `LEGGINGS`, `BOOTS` and `ALL`.\
-### Options:
+`target` Supports `me`, `playername` and radius with `r=5` (supports `r=5,me` to include yourself).\
+`armorpart` Available parts to give are `HELMET`, `CHESTPLATE`, `LEGGINGS`, `BOOTS` and `ALL`.
+
+### Required options:
+`color` **OPTION REQUIRED!** Color for the item/set of items to give. Example: `#6f009e`
+### Optional options:
 `template` Optional specified template to use as base!\
-`color` **OPTION REQUIRED!** Color for the item/set of items to give.\
 `team` Name of the team to replace the word `{NAME}`. (Usually the color name)\
 `displayname` Displayname of the item. Supports `{COLOR}` and `{NAME}`.\
 `lore` Lore of the item. Supports `{COLOR}` and `{NAME}`. Diferent lines using `\n`\
