@@ -680,6 +680,24 @@ Includes two additional actions available for this flag:\
 `useOriginalDamage?` Should life steal be based on original damage or after `damage-multiplier` if present.
 
 **Usage:** `/rg flag region-identifier life-steal [LIFE_STEAL]20.0,5,&aYou stole &c{STOLEN} ❤&a from {TARGET}!,&cLife steal is in cooldown for &b{TIME}s&c!,&aLife steal is ready!;[PLAY_SOUND]DRINK|ENTITY_GENERIC_DRINK,1f,1f`
+## `disable-friendly-fire` 🔥
+Prevents damaging/taking damage between players using the same equipment.
+
+> [!CAUTION]
+> ⛔ **This option only works when using the same colored leather equipment.**\
+> ⛔ **This check is done before all other damage modifiers.**
+
+> [!IMPORTANT]
+> ✅ **Recommended to use together with `disable-armor-unequip` flag.**
+
+> [!NOTE]
+> 💻 **To make it easy for you, we have made [a command to easily obtain/give the equipment](Commands#worldguardmoreflags-givearmor)!**
+
+**Format:**\
+`ArmorPart` Armor part to check. Available: `HELMET`,`CHESTPLATE`,`LEGGINGS` and `BOOTS`.
+
+**Usage:** `/rg flag region-identifier disable-friendly-fire HELMET`\
+_The example above will check if players use the **same color in HELMET**._
 ## `action-on-entry` ⬆️
 Execute actions when player enters a region.
 
