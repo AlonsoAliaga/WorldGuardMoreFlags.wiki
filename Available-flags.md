@@ -670,8 +670,8 @@ Includes two additional actions available for this flag:\
 `[CANCEL_EVENT]` Cancels the event (life steal will still have effect).\
 `[SET_DAMAGE]amount` Sets the damage dealt in the event (doesn't affect stolen health).
 
-**Life Steal flag:**\
-`[LIFE_STEAL]percentage,cooldown,stoleMessage,cooldownMessage,readyMessage,useOriginalDamage?` Converts part of the damage into healing.\
+**Life Steal flag:** Converts part of the damage into healing.\
+`[LIFE_STEAL]percentage,cooldown,stoleMessage,cooldownMessage,readyMessage,useOriginalDamage?`\
 `percentage` Percentage of damage convert into healing. **Min:** 1 **Max:** 100\
 `cooldown` Cooldown before life steal is ready again. **Recommended:** 10\
 `stoleMessage` Message for player when life steal is success.\
