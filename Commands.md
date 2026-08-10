@@ -9,8 +9,13 @@ Aliases available are:\
 **Description:** Debugs flags in current player location.\
 **Permission:** worldguardmoreflags.mod\
 ### Format: `/worldguardmoreflags givearmor [target] [armorpart] [options]`
-`target` Supports `me`, `playername` and radius with `r=5` (supports `r=5,me` to include yourself).\
+`target` Supports `me`, `playername`, radius with `r=5` and rg identifier with `rg=identifier`.\
+- _Supports `r=5,me` or `rg=identifier,me` to include yourself._
+
 `armorpart` Available parts to give are `HELMET`, `CHESTPLATE`, `LEGGINGS`, `BOOTS` and `ALL`.
+
+> [!IMPORTANT]
+> ⛔ If there are more than one region with the same identifier, you must select a different region or use the command in game to use the player world to get the region.
 
 ### Required options:
 `color` **OPTION REQUIRED!** Color for the item/set of items to give. Example: `#6f009e`
