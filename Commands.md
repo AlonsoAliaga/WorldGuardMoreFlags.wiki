@@ -1,1 +1,35 @@
-In construction
+There is only one command: /worldguardmoreflags
+
+Aliases available are:\
+/worldguardmf\
+/wgmf
+
+# Sub commands
+## /worldguardmoreflags givearmor
+**Description:** Debugs flags in current player location.\
+**Permission:** worldguardmoreflags.mod\
+### Format: `/worldguardmoreflags givearmor [target] [armorpart] [options]`
+`target` Supports `me`, `playername` and radius with `r=5` (supports `r=5,me` to include you).\
+`armorpart` Available parts to give are `HELMET`, `CHESTPLATE`, `LEGGINGS`, `BOOTS` and `ALL`.\
+### Options:
+`color` **REQUIRED!** Color for the item/set of items to give.\
+`team` .\
+`displayname` .\
+`lore` .\
+`unbreakable` .\
+`enchantments` Supports [enchantments](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html) in format `ENCHANTMENT:LEVEL` joined by commas.\
+`itemflags` .\
+`success` .\
+`sound` .\
+`force` _true_/_false_ Force armor equip? Will replace any equipped armor.\
+`me` _true_/_false_ Include yourself?.
+
+### Examples:
+`/worldguardmoreflags givearmor me ALL template=basic;color=#rrggbb;team=Blue;displayname={COLOR}&l{NAME} team;lore=&7You are in {COLOR}&l{NAME} team.,&fAttack the opposite team!,&r,&7Good luck!;unbreakable=true;enchantments=PROTECTION:1,PROTECTION_ENVIRONMENTAL:2;itemflags=ALL"
+## /worldguardmoreflags debugflags <-console> <-onlyconsole>
+**Description:** Debugs flags in current player location.\
+**Permission:** worldguardmoreflags.admin
+
+## /worldguardmoreflags reload
+**Description:** Reload messages and some checks. (Restart recommended)\
+**Permission:** worldguardmoreflags.admin
