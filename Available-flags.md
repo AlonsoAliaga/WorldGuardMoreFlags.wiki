@@ -698,6 +698,44 @@ Prevents damaging/taking damage between players using the same equipment.
 
 **Usage:** `/rg flag region-identifier disable-friendly-fire HELMET`\
 _The example above will check if players use the **same color in HELMET**._
+## `whitelist-death-drops` 🍏
+When a player dies and items are dropped, it removes the items that don't match whitelisted conditions.
+
+> [!WARNING]
+> ⛔ **Depending on the event priority, other plugins might modify the list after the flag.**
+
+**Format:**\
+`Conditon1;Conditon2;Conditon3;etc`
+
+**Input:**\
+`Conditon` Condition to whitelist an item material joined by semicolons `;`.
+
+**Allowed conditions:**\
+`MATERIAL` The [material](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html) itself.\
+`startsWith:word` Check if material starts with the specified word.\
+`endsWith:word` Check if material ends with the specified word.
+
+**Usage:** `/rg flag region-identifier whitelist-death-drops startsWith:NETHERITE_;ENCHANTED_GOLDEN_APPLE;TOTEM;TOTEM_OF_UNDYING`\
+_The example above prevents all items EXCEPT **netherite items**, **enchanted golden apples** and **totems** from being droped on the floor._
+## `blacklist-death-drops` 🍎
+When a player dies and items are dropped, it removes the items that match blacklisted conditions.
+
+> [!WARNING]
+> ⛔ **Depending on the event priority, other plugins might modify the list after the flag.**
+
+**Format:**\
+`Conditon1;Conditon2;Conditon3;etc`
+
+**Input:**\
+`Conditon` Condition to blacklist an item material joined by semicolons `;`.
+
+**Allowed conditions:**\
+`MATERIAL` The [material](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html) itself.\
+`startsWith:word` Check if material starts with the specified word.\
+`endsWith:word` Check if material ends with the specified word.
+
+**Usage:** `/rg flag region-identifier blacklist-death-drops startsWith:LEATHER_;endsWith:GOLDEN_APPLE;TOTEM;TOTEM_OF_UNDYING`\
+_The example above prevents all **leather items**, **enchanted golden apples**, **golden apples** and **totems** from being droped on the floor._
 ## `action-on-entry` ⬆️
 Execute actions when player enters a region.
 
