@@ -702,7 +702,10 @@ _The example above will check if players use the **same color in HELMET**._
 When a player dies and items are dropped, it removes the items that don't match whitelisted conditions.
 
 > [!WARNING]
-> ⛔ **Depending on the event priority, other plugins might modify the list after the flag.**
+> ⛔ **This flag overrides `blacklist-death-drops`.**
+
+> [!NOTE]
+> ⚠️ **Depending on the event priority, other plugins might modify the list after the flag.**
 
 **Format:**\
 `Conditon1;Conditon2;Conditon3;etc`
@@ -721,7 +724,10 @@ _The example above prevents all items EXCEPT **netherite items**, **enchanted go
 When a player dies and items are dropped, it removes the items that match blacklisted conditions.
 
 > [!WARNING]
-> ⛔ **Depending on the event priority, other plugins might modify the list after the flag.**
+> ⛔ **This flag is overriden `whitelist-death-drops` if present.**
+
+> [!NOTE]
+> ⚠️ **Depending on the event priority, other plugins might modify the list after the flag.**
 
 **Format:**\
 `Conditon1;Conditon2;Conditon3;etc`
