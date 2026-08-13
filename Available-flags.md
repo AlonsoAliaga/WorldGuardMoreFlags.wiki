@@ -883,3 +883,36 @@ Gives freeze effect for X ticks.\
 ## `[CLEAR_FREEZE]`
 Clears freeze effect.\
 **Example:** `[CLEAR_FREEZE]`
+## `[HEAL]`
+Heals player.
+> [!WARNING]
+> ⚠️ Might have unexpected results when using it in `command-on-death`.
+
+**Example:** `[HEAL]2.0`
+## `[SET_HEALTH]`
+Set player's health.
+> [!WARNING]
+> ⚠️ When using it in `command-on-death`, health will be set after respawn.
+
+> [!CAUTION]
+> ⛔ Might cause issues when using in damage related flags! Test before using in production!
+
+**Example:** `[SET_HEALTH]10.0`
+## `[ADD_FOOD]`
+Set player's food level.\
+**Example:** `[ADD_FOOD]5`
+## `[SET_FOOD]`
+Set player's food level.
+> [!WARNING]
+> ⚠️ When using it in `command-on-death`, food will be set after respawn.
+
+**Example:** `[SET_FOOD]10`
+## `[ADD_SATURATION]`
+Set player's saturation level.\
+**Example:** `[ADD_SATURATION]5.0`
+## `[SET_SATURATION]`
+Set player's saturation level.
+> [!WARNING]
+> ⚠️ When using it in `command-on-death`, food will be set after respawn.
+
+**Example:** `[SET_SATURATION]10.0`
