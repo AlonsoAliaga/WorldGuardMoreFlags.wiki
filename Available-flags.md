@@ -749,14 +749,14 @@ Executes actions when interacting with a material that meets the conditions.
 > ⛔ **Cancelled interact event is ignored, it still runs the logic for this flag.**
 
 > [!IMPORTANT]
-> ✅ **Make sure you test the behavior of your configuration before using in production.**
+> ✅ **Make sure you test the behavior of your configuration before using in production.**\
 > 🔰 **You can add more groups using `;|;` between them.**
 
 **Format:**\
 `MaterialCondition1;MaterialCondition2,etc=Action1;Action2;etc`
 
 **Input:**\
-`MaterialCondition` Material condition to check. Supports `startsWith:`, `endsWith:` and `Material`.
+`MaterialCondition` Material condition to check. Supports `startsWith:`, `endsWith:` and `Material`.\
 `Action` Action to execute when interacting with the itemstack.
 
 **Actions:**\
