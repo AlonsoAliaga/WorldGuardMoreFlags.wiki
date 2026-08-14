@@ -742,6 +742,32 @@ When a player dies and items are dropped, it removes the items that match blackl
 
 **Usage:** `/rg flag region-identifier blacklist-death-drops startsWith:LEATHER_;endsWith:GOLDEN_APPLE;TOTEM;TOTEM_OF_UNDYING`\
 _The example above prevents all **leather items**, **enchanted golden apples**, **golden apples** and **totems** from being droped on the floor._
+## `action-on-item-interact` 🍜
+Executes actions when interacting with a material that meets the conditions.
+
+> [!CAUTION]
+> ⛔ **Cancelled interact event is ignored, it still runs the logic for this flag.**
+
+> [!IMPORTANT]
+> ✅ **Make sure you test the behavior of your configuration before using in production.**
+
+**Format:**\
+`MaterialCondition1;MaterialCondition2,etc=Action1;Action2;etc`
+
+**Input:**\
+`MaterialCondition` Material condition to check. Supports `startsWith:`, `endsWith:` and `Material`.
+
+**Actions:**
+Supports [all available actions listed here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F).
+Includes five additional actions available for this flag:\
+`[CANCEL_EVENT]` Cancels the interact event.\
+`[SET_MATERIAL_COOLDOWN]material,seconds` Set cooldown for material to specified seconds. Supports `CURRENT` for current interacted material.\
+`[SET_MATERIAL]material` Changes interacted item to the target material. This **replaces** the item in main hand or offhand.\
+`[DAMAGE_ITEM]damageToTake` Damages the interacted item with specified damage. Supports `%` at the end to damage based on max durability.\
+`[REDUCE_AMOUNT]amountToReduce` Reduces the interacted item amount in the specified value. If result is zero, item is removed.
+
+**Usage:** `/rg flag region-identifier action-on-item-interact MUSHROOM_SOUP;MUSHROOM_STEW=[CANCEL_EVENT];[SET_MATERIAL]BOWL;[HEAL]4`\
+The example above will heal player when right clicking a mushroom soup and will convert the item to an empty bowl.
 ## `action-on-entry` ⬆️
 Execute actions when player enters a region.
 
