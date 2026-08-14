@@ -750,15 +750,17 @@ Executes actions when interacting with a material that meets the conditions.
 
 > [!IMPORTANT]
 > ✅ **Make sure you test the behavior of your configuration before using in production.**
+> 🔰 **You can add more groups using `;|;` between them.**
 
 **Format:**\
 `MaterialCondition1;MaterialCondition2,etc=Action1;Action2;etc`
 
 **Input:**\
 `MaterialCondition` Material condition to check. Supports `startsWith:`, `endsWith:` and `Material`.
+`Action` Action to execute when interacting with the itemstack.
 
-**Actions:**
-Supports [all available actions listed here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F).
+**Actions:**\
+Supports [all available actions listed here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F).\
 Includes five additional actions available for this flag:\
 `[CANCEL_EVENT]` Cancels the interact event.\
 `[SET_MATERIAL_COOLDOWN]material,seconds` Set cooldown for material to specified seconds. Supports `CURRENT` for current interacted material.\
