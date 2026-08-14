@@ -943,3 +943,33 @@ Drop item in player hand.
 ## `[SWAP_HANDS]` (🔰 Only 1.9+)
 Switchs items in player hands.\
 **Example:** `[SWAP_HANDS]`
+## `[PULL_ENTITIES]`
+Pull entities to player location.
+> [!WARNING]
+> ⚠️ This action affects all living entities excluding ArmorStands by default.\
+> You can modify this in `config.yml` in option `Options.Actions.push-pull-entities`.
+**Format:** `[PULL_ENTITIES]radius,yRadius,force,ignoreKnockBackFlag?`\
+`radius` Radius in x/z axis to search for targets.\
+`yRadius` Radius in y axis to search for targets.\
+`force` Force applied to the vector with multiply method.\
+`ignoreKnockBackFlag?` Should plugin register the vector to prevent knockback denegation?. _true/false_ (Default: false)\
+**Example:** `[PULL_ENTITIES]3,2,1.5,false`
+## `[PUSH_ENTITIES]`
+Push entities from player location.
+> [!WARNING]
+> ⚠️ This action affects all living entities excluding ArmorStands by default.\
+> You can modify this in `config.yml` in option `Options.Actions.push-pull-entities`.
+**Format:** `[PUSH_ENTITIES]radius,yRadius,force,ignoreKnockBackFlag?`\
+`radius` Radius in x/z axis to search for targets.\
+`yRadius` Radius in y axis to search for targets.\
+`force` Force applied to the vector with multiply method.\
+`ignoreKnockBackFlag?` Should plugin register the vector to prevent knockback denegation?. _true/false_ (Default: false)\
+**Example:** `[PUSH_ENTITIES]3,2,1.5,false`
+## `[SHOOT_PROJECTILE]`
+Shoot projectile using player as source.
+> [!WARNING]
+> ⚠️ Only entity types marked as Projectile can be used.
+**Format:** `[SHOOT_PROJECTILE]type,force`\
+`type` Entity type to be shot as projectile. [Full list of entity types](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html) (not all are projectiles)\
+`force` Force applied to the vector with multiply method.\
+**Example:** `[SHOOT_PROJECTILE]SNOWBALL,1.5`
