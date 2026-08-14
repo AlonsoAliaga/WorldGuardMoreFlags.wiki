@@ -862,7 +862,7 @@ Play sound to player.\
 **Example:** `[PLAY_SOUND]LEVEL_UP,1,1`
 ## `[PLAY_CUSTOM_SOUND]`
 Play custom sound for player.\
-**Format:** `[PLAY_SOUND]sound,volume,pitch`\
+**Format:** `[PLAY_CUSTOM_SOUND]sound,volume,pitch`\
 `sound` Sound to play, can be custom using internal sound name.\
 `volume` Volume for the sound.\
 `pitch` Pitch for the sound.\
@@ -884,13 +884,17 @@ Gives freeze effect for X ticks.\
 Clears freeze effect.\
 **Example:** `[CLEAR_FREEZE]`
 ## `[HEAL]`
-Heals player.
+Heals player.\
+**Format:** `[HEAL]value`\
+`value` Value to add to health for player.
 > [!WARNING]
 > ⚠️ Might have unexpected results when using it in `command-on-death`.
 
 **Example:** `[HEAL]2.0`
 ## `[SET_HEALTH]`
-Set player's health.
+Set player's health.\
+**Format:** `[SET_HEALTH]value`\
+`value` New health level for player.
 > [!WARNING]
 > ⚠️ When using it in `command-on-death`, health will be set after respawn.
 
@@ -900,19 +904,42 @@ Set player's health.
 **Example:** `[SET_HEALTH]10.0`
 ## `[ADD_FOOD]`
 Set player's food level.\
+**Format:** `[ADD_FOOD]value`\
+`value` Value to add to food level for player.\
 **Example:** `[ADD_FOOD]5`
 ## `[SET_FOOD]`
-Set player's food level.
+Set player's food level.\
+**Format:** `[SET_FOOD]value`\
+`value` New food level for player.
 > [!WARNING]
 > ⚠️ When using it in `command-on-death`, food will be set after respawn.
 
 **Example:** `[SET_FOOD]10`
 ## `[ADD_SATURATION]`
 Set player's saturation level.\
+**Format:** `[ADD_SATURATION]value`\
+`value` Value to add to player saturation level for player.\
 **Example:** `[ADD_SATURATION]5.0`
 ## `[SET_SATURATION]`
-Set player's saturation level.
+Set player's saturation level.\
+**Format:** `[SET_SATURATION]value`\
+`value` New saturation level for player.
 > [!WARNING]
-> ⚠️ When using it in `command-on-death`, food will be set after respawn.
+> ⚠️ When using it in `command-on-death`, saturation will be set after respawn.
 
 **Example:** `[SET_SATURATION]10.0`
+## `[BLINK]` (Might have bugs ⛔)
+Teleports player to a location in view direction if enough space is available.\
+**Format:** `[BLINK]distance`\
+`distance` Maximum distance to blink in player view direction.\
+**Example:** `[BLINK]4`
+## `[DROP_HAND]`
+Drop item in player hand.
+> [!WARNING]
+> ⚠️ This action is not blocked by drop related flags.
+**Format:** `[DROP_HAND]mainHand`\
+`mainHand` Drop item in main or offhand. _true/false_\
+**Example:** `[DROP_HAND]true`
+## `[SWAP_HANDS]` (🔰 Only 1.9+)
+Switchs items in player hands.\
+**Example:** `[SWAP_HANDS]`
