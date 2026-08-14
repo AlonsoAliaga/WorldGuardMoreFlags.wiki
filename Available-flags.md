@@ -753,9 +753,10 @@ Executes actions when interacting with a material that meets the conditions.
 > 🔰 **You can add more groups using `;|;` between them.**
 
 **Format:**\
-`MaterialCondition1;MaterialCondition2,etc=Action1;Action2;etc`
+`[InteractType]MaterialCondition1;MaterialCondition2,etc=Action1;Action2;etc`
 
 **Input:**\
+`[InteractType]` Can be `[LEFT]`, `[RIGHT]` or `[ANY]`. If not specified, `[RIGHT]` will be used.\
 `MaterialCondition` Material condition to check. Supports `startsWith:`, `endsWith:` and `Material`.\
 `Action` Action to execute when interacting with the itemstack.
 
