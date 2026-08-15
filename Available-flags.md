@@ -428,7 +428,7 @@ Supports `-e` to not send any message.
 Execute some actions when player receives an spefic damage cause.
 
 **Format:**\
-`MinDamage;DamageCauses?;Actions`
+`mindamage=MinDamage;causes=DamageCauses?;Action1;Action2;etc`
 
 **Input:**\
 `MinDamage` Minimum damage to active the actions.\
@@ -441,7 +441,7 @@ Includes two additional actions available for this flag:\
 `[CANCEL_EVENT]` Cancels the event (including the damage).\
 `[SET_DAMAGE]amount` Sets the damage dealt in the event.
 
-**Usage:** `/rg flag region-identifier damage-activator 0.5;[CANCEL_EVENT];[TELEPORT]here;[MESSAGE]&cYou failed! Try again.`
+**Usage:** `/rg flag region-identifier damage-activator mindamage=0.5;causes=FALL;[CANCEL_EVENT];[TELEPORT]here;[MESSAGE]&cYou failed! Try again.`
 ## `disable-shield` 🛡️ (BETA - Might have bugs)
 Prevents player from using shield to block attacks and sends a message to player.
 
