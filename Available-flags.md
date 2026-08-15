@@ -742,6 +742,64 @@ When a player dies and items are dropped, it removes the items that match blackl
 
 **Usage:** `/rg flag region-identifier blacklist-death-drops startsWith:LEATHER_;endsWith:GOLDEN_APPLE;TOTEM;TOTEM_OF_UNDYING`\
 _The example above prevents all **leather items**, **enchanted golden apples**, **golden apples** and **totems** from being droped on the floor._
+## `whitelist-item-drops` 🍏
+Allows players to drop items that match the material conditions. 
+
+> [!CAUTION]
+> ⛔ **This flag overrides `blacklist-item-drops` flag.**
+
+> [!WARNING]
+> ⚠️ **Make sure you use the correct material available for your server version.**\
+> ⚠️ **Might conflict with other drop flags.**
+
+> [!IMPORTANT]
+> ✅ **This is processed at the end of the event priority, so it should respect other plugins cancelling drop event.**\
+> 🔰 **The delay applies for all items or material conditions specified.**
+
+**Format:**\
+`MaterialCondition1;MaterialCondition2;etc`\
+`MaterialCondition1;MaterialCondition2;etc=ForbiddenMessage`
+
+**Material conditions:**\
+`MATERIAL` The material itself. [Full list of materials here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html).\
+`startsWith:word` Check if material starts with the specified word.\
+`endsWith:word` Check if material ends with the specified word.\
+`ALL` Applies as global condition making the delay affect to all materials dropped.
+
+**Input**\
+`ForbiddenMessage` This is optional, it's the message to be sent to player if material is not allowed.
+
+**Usage:** `/rg flag region-identifier whitelist-item-drops BOWL;BOTTLE=&cYou can only drop empty bowls and bottles!`\
+The example above allows player to drop only empty bowls and bottles.
+## `blacklist-item-drops` 🍎
+Prevents players from dropping items that match the material conditions. 
+
+> [!CAUTION]
+> ⛔ **This flag is overridden `blacklist-item-drops` flag.**
+
+> [!WARNING]
+> ⚠️ **Make sure you use the correct material available for your server version.**\
+> ⚠️ **Might conflict with other drop flags.**
+
+> [!IMPORTANT]
+> ✅ **This is processed at the end of the event priority, so it should respect other plugins cancelling drop event.**\
+> 🔰 **The delay applies for all items or material conditions specified.**
+
+**Format:**\
+`MaterialCondition1;MaterialCondition2;etc`\
+`MaterialCondition1;MaterialCondition2;etc=ForbiddenMessage`
+
+**Material conditions:**\
+`MATERIAL` The material itself. [Full list of materials here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html).\
+`startsWith:word` Check if material starts with the specified word.\
+`endsWith:word` Check if material ends with the specified word.\
+`ALL` Applies as global condition making the delay affect to all materials dropped.
+
+**Input**\
+`ForbiddenMessage` This is optional, it's the message to be sent to player if material is not allowed.
+
+**Usage:** `/rg flag region-identifier blacklist-item-drops endsWith:_HELMET;endsWith:_CHESTPLATE;endsWith:_LEGGINGS;endsWith:_BOOTS=&cYou cannot drop armor here!`\
+The example above prevents player from dropping any part of armor.
 ## `action-on-consume` 🍪
 Executes actions when consuming an item that meets the conditions.
 
