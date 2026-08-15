@@ -746,7 +746,7 @@ _The example above prevents all **leather items**, **enchanted golden apples**, 
 Executes actions when consuming an item that meets the conditions.
 
 > [!IMPORTANT]
-> ✅ **Make sure you test the behavior of your configuration before using in production.**
+> ✅ **Make sure you test the behavior of your configuration before using in production.**\
 > 🔰 **More than one group of Material=Action can be used using `;|;` between them.**
 
 > [!WARNING]
@@ -755,14 +755,14 @@ Executes actions when consuming an item that meets the conditions.
 **Format:**\
 `MaterialCondition1;MaterialCondition2;etc=Action1;Action2;etc`
 
-**Material conditions:**
+**Material conditions:**\
 `MATERIAL` The material itself. [Full list of materials here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html).\
 `startsWith:word` Check if material starts with the specified word.\
 `endsWith:word` Check if material ends with the specified word.\
 `ALL` Applies as global condition in case material doesn't match previous conditions.
 
-**Actions:**
-Supports [all available actions listed here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F).
+**Actions:**\
+Supports [all available actions listed here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F).\
 Includes two additional actions available for this flag:\
 `[CANCEL_EVENT]` Cancels the interact event.\
 `[SET_MATERIAL_COOLDOWN]material,seconds` Set cooldown for material to specified seconds. Supports `CURRENT` for current consumed material.
