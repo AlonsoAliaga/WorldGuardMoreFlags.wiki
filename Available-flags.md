@@ -533,19 +533,6 @@ Execute some actions when player receives damage from void. (Useful for void tel
 [Full list of all available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)
 
 **Usage:** `/rg flag region-identifier void-action [CANCEL_EVENT];[TELEPORT]here;[MESSAGE]&aBoom! You are in spawn again.`
-## `action-repeater` 🔁
-Execute some actions when player receives damage from void. (Useful for void teleport or similar)
-
-**Format:**\
-`Action1;Action2;Action3;etc`
-
-**Input:**\
-`Action` All actions that will be executed joined with semicolons `;`.
-
-**Actions:**\
-[Full list of all available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)
-
-**Usage:** `/rg flag region-identifier void-action [CANCEL_EVENT];[TELEPORT]here;[MESSAGE]&aBoom! You are in spawn again.`
 ## `disable-bed` 🛏️
 Prevents player from right clicking bed and sends a message to player.
 
@@ -600,7 +587,11 @@ Execute actions every X seconds
 **Actions:**\
 [Full list of all available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)
 
-**Usage:** `/rg flag region-identifier action-repeater delay=1;[POTION_EFFECT]BLINDNESS,40,0;delay=5;[DAMAGE]2`
+**Usage #1:** `/rg flag region-identifier action-repeater delay=1;[POTION_EFFECT]BLINDNESS,40,0;delay=5;[DAMAGE]2`\
+_Example above applies blindness effect every second and damages one heart every 5 seconds. (This is per player)_
+
+**Usage #2:** `/rg flag region-identifier action-repeater delay=5;[HEAL]2;delay=20;[SWAP_HANDS]`\
+_Example above heals one heart every 5 seconds and swap items in hands every 20 seconds. (This is per player)_
 ## `respawn-location` 🏴‍☠️
 Sets respawn location when a player dies inside a region.
 
