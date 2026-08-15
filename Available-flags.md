@@ -63,7 +63,7 @@ will be sent to the player if match is not found.
 `material,material2,material3=ErrorMessage`
 
 **Allowed conditions:**\
-`MATERIAL` The material itself.\
+`MATERIAL` The material itself. [Full list of materials here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html).\
 `startsWith:word` Check if material starts with the specified word.\
 `endsWith:word` Check if material ends with the specified word.
 
@@ -78,7 +78,7 @@ Prevents players from breaking specified materials and receive a message.
 `material,material2,material3=ErrorMessage`
 
 **Allowed conditions:**\
-`MATERIAL` The material itself.\
+`MATERIAL` The material itself. [Full list of materials here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html).\
 `startsWith:word` Check if material starts with the specified word.\
 `endsWith:word` Check if material ends with the specified word.
 
@@ -97,7 +97,7 @@ will be sent to the player if match is not found.
 `material,material2,material3=ErrorMessage`
 
 **Allowed conditions:**\
-`MATERIAL` The material itself.\
+`MATERIAL` The material itself. [Full list of materials here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html).\
 `startsWith:word` Check if material starts with the specified word.\
 `endsWith:word` Check if material ends with the specified word.
 
@@ -112,7 +112,7 @@ Prevents players from breaking specified materials and receive a message.
 `material,material2,material3=ErrorMessage`
 
 **Allowed conditions:**\
-`MATERIAL` The material itself.\
+`MATERIAL` The material itself. [Full list of materials here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html).\
 `startsWith:word` Check if material starts with the specified word.\
 `endsWith:word` Check if material ends with the specified word.
 
@@ -295,13 +295,14 @@ Amount of lines to be sent to the player.
 Prevents player from eating certain materials and send a message.
 
 **Format:**\
-`Material1,Material2=Message`
+`MaterialCondition1,Material2=Message`
 
 **Input:**\
-`Material` Material to be blocked, there are some conditions too.\
+`MaterialCondition` Material to be blocked, there are some conditions too.\
 `Message` Message to send if a match is found.
 
-**Conditions:**\
+**Material conditions:**\
+`Material` The material itself. [Full list of materials here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html).\
 `startsWith:word` Check if material starts with a word.\
 `endssWith:word` Check if material ends with a word.\
 `ALL` Blocks all materials.
@@ -625,11 +626,16 @@ Sets keep experience rule when a player dies inside a region.
 Modifies used durability when using a tool.
 
 **Format:**\
-`Material,Material=multiplier`
+`MaterialCondition1,MaterialCondition2=multiplier`
 
 **Input:**\
-`Material` Supports `MATERIAL`, `startsWith:`, `endsWith:` and `ALL`.\
 `multiplier` The amount to multiply the damage taken by the tool. Set to zero to prevent damage.
+
+**Material conditions:**\
+`MATERIAL` The material itself. [Full list of materials here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html).\
+`startsWith:word` Check if material starts with a word.\
+`endssWith:word` Check if material ends with a word.\
+`ALL` Affects the rest of materials that doesn't match the previous conditions.
 
 **Usage:** `/rg flag region-identifier item-durability DIAMOND_AXE,IRON_AXE=0;endsWith:_PICKAXE=1;ALL=5`
 ## `disable-offhand-swap` 🪓
@@ -751,7 +757,7 @@ Executes actions when interacting with a material that meets the conditions.
 
 **Input:**\
 `[InteractType]` Can be `[LEFT]`, `[RIGHT]` or `[ANY]`. If not specified, `[RIGHT]` will be used.\
-`MaterialCondition` Material condition to check. Supports `startsWith:`, `endsWith:` and `Material`.\
+`MaterialCondition` Material condition to check. Supports `startsWith:`, `endsWith:` and `MATERIAL`.\
 `Action` Action to execute when interacting with the itemstack.
 
 **Actions:**\
