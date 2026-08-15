@@ -1,10 +1,13 @@
-⚠️ **This section is for developers only!**
+> [!CAUTION]
+> ⚠️ **This section is for developers only!**
 
 Lite version contains all classes from Premium version so you can use it to make conditions.
 
-⚠️ **Project is not available on repository, you MUST add the jar to your project.**
+> [!NOTE]
+> ⚠️ **Project is not available on repository, you MUST add the jar to your project.**
 
-💡**REMEMBER: There is a [huge list of available conditions](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Entry-&-Exit-Conditions) owners can use to create conditions.\
+> [!WARNING]
+>💡**REMEMBER: There is a [huge list of available conditions](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Entry-&-Exit-Conditions) owners can use to create conditions.\
 That should be the first option in case you want them to use your data. If it's something complex,\
 you can use the following tutorial to add your own condition.**
 
@@ -79,7 +82,8 @@ You have two options:
 
 It's recommended that you allow owners to select the identifier so they can recognize them when using them.
 
-⚠️ **Remember that identifiers are lowercased internally so it will detect Custom-Identifier as custom-identifier.**
+> [!IMPORTANT]
+> ⚠️ **Remember that identifiers are lowercased internally so it will detect Custom-Identifier as custom-identifier.**
 
 The new custom identifier must be used in the next format:
 ```yml
@@ -97,5 +101,6 @@ Options:
 ```
 In the example above one first condition requires level 25 and the second requires the player to be part of a team.
 
-⚠️ **The second condition is an imaginary one, you can create it too using the API.**\
-Players are able to combine many conditions as in the example, allowing high customization.
+> [!NOTE]
+> ⚠️ **The second condition is an imaginary one, you can create it too using the API.**\
+> Players are able to combine many conditions as in the example, allowing high customization.
