@@ -832,7 +832,8 @@ Causes damage to player.\
 ## `[POTION_EFFECT]`
 Gives potion effect to player.\
 > [!IMPORTANT]
-> ⛔ **Make sure you use a valid effect for your server version!**\
+> ⛔ **Make sure you use a valid effect for your server version!**
+
 **Format:** `[POTION_EFFECT]type,ticks,amplifier`\
 `type` The amount of damage dealt to player. [Full list here!](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/potion/PotionEffectType.html)\
 `ticks` Duration for the effect in ticks.\
@@ -872,7 +873,8 @@ Force player yaw and pitch.\
 ## `[EXPLOSION]`
 Creates an explosion in player location.\
 > [!IMPORTANT]
-> ⛔ **Explosion doesn't break blocks or creates fire.**\
+> ⛔ **Explosion doesn't break blocks or creates fire.**
+
 **Format:** `[EXPLOSION]power`\
 `power` Power for the explosion.\
 **Example:** `[EXPLOSION]power`
@@ -882,8 +884,10 @@ Clears player inventory.\
 `clearArmor` Can be `true` or `false` to clear armor too.\
 **Example:** `[CLEAR_INVENTORY]true`
 ## `[PLAY_SOUND]`
-Play sound to player.\
-**⚠️ Make sure you use a valid sound for your server version!**\
+Play sound to player.
+> [!WARNING]
+> ⚠️ **Make sure you use a valid sound for your server version!**.
+
 **Format:** `[PLAY_SOUND]sound,volume,pitch`\
 `sound` Sound to play. Full list of [Available Sounds](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html).\
 `volume` Volume for the sound.\
@@ -913,23 +917,23 @@ Gives freeze effect for X ticks.\
 Clears freeze effect.\
 **Example:** `[CLEAR_FREEZE]`
 ## `[HEAL]`
-Heals player.\
-**Format:** `[HEAL]value`\
-`value` Value to add to health for player.
+Heals player.
 > [!WARNING]
 > ⚠️ Might have unexpected results when using it in `command-on-death`.
 
+**Format:** `[HEAL]value`\
+`value` Value to add to health for player.\
 **Example:** `[HEAL]2.0`
 ## `[SET_HEALTH]`
-Set player's health.\
-**Format:** `[SET_HEALTH]value`\
-`value` New health level for player.
+Set player's health.
 > [!WARNING]
 > ⚠️ When using it in `command-on-death`, health will be set after respawn.
 
 > [!CAUTION]
 > ⛔ Might cause issues when using in damage related flags! Test before using in production!
 
+**Format:** `[SET_HEALTH]value`\
+`value` New health level for player.\
 **Example:** `[SET_HEALTH]10.0`
 ## `[ADD_FOOD]`
 Set player's food level.\
@@ -937,12 +941,12 @@ Set player's food level.\
 `value` Value to add to food level for player.\
 **Example:** `[ADD_FOOD]5`
 ## `[SET_FOOD]`
-Set player's food level.\
-**Format:** `[SET_FOOD]value`\
-`value` New food level for player.
+Set player's food level.
 > [!WARNING]
 > ⚠️ When using it in `command-on-death`, food will be set after respawn.
 
+**Format:** `[SET_FOOD]value`\
+`value` New food level for player.\
 **Example:** `[SET_FOOD]10`
 ## `[ADD_SATURATION]`
 Set player's saturation level.\
@@ -950,12 +954,12 @@ Set player's saturation level.\
 `value` Value to add to player saturation level for player.\
 **Example:** `[ADD_SATURATION]5.0`
 ## `[SET_SATURATION]`
-Set player's saturation level.\
-**Format:** `[SET_SATURATION]value`\
-`value` New saturation level for player.
+Set player's saturation level.
 > [!WARNING]
 > ⚠️ When using it in `command-on-death`, saturation will be set after respawn.
 
+**Format:** `[SET_SATURATION]value`\
+`value` New saturation level for player.\
 **Example:** `[SET_SATURATION]10.0`
 ## `[BLINK]` (Might have bugs ⛔)
 Teleports player to a location in view direction if enough space is available.\
@@ -966,6 +970,7 @@ Teleports player to a location in view direction if enough space is available.\
 Drop item in player hand.
 > [!WARNING]
 > ⚠️ This action is not blocked by drop related flags.
+
 
 **Format:** `[DROP_HAND]mainHand`\
 `mainHand` Drop item in main or offhand. _true/false_\
@@ -979,6 +984,7 @@ Pull entities to player location.
 > ⚠️ This action affects all living entities excluding ArmorStands by default.\
 > You can modify this in `config.yml` in option `Options.Actions.push-pull-entities`.
 
+
 **Format:** `[PULL_ENTITIES]radius,yRadius,force,ignoreKnockBackFlag?`\
 `radius` Radius in x/z axis to search for targets.\
 `yRadius` Radius in y axis to search for targets.\
@@ -991,6 +997,7 @@ Push entities from player location.
 > ⚠️ This action affects all living entities excluding ArmorStands by default.\
 > You can modify this in `config.yml` in option `Options.Actions.push-pull-entities`.
 
+
 **Format:** `[PUSH_ENTITIES]radius,yRadius,force,ignoreKnockBackFlag?`\
 `radius` Radius in x/z axis to search for targets.\
 `yRadius` Radius in y axis to search for targets.\
@@ -1001,6 +1008,7 @@ Push entities from player location.
 Shoot projectile using player as source.
 > [!WARNING]
 > ⚠️ Only entity types marked as Projectile can be used.
+
 
 **Format:** `[SHOOT_PROJECTILE]type,force`\
 `type` Entity type to be shot as projectile. [Full list of entity types](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html) (not all are projectiles)\
