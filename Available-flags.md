@@ -767,7 +767,7 @@ Allows players to drop items that match the material conditions.
 `ALL` Applies as global condition making the delay affect to all materials dropped.
 
 **Input**\
-`ForbiddenMessage` This is optional, it's the message to be sent to player if material is not allowed.
+`ForbiddenMessage` This is optional, it's the message to be sent to player if material is not whitelisted.
 
 **Usage:** `/rg flag region-identifier whitelist-item-drops BOWL;BOTTLE=&cYou can only drop empty bowls and bottles!`\
 The example above allows player to drop only empty bowls and bottles.
@@ -796,7 +796,7 @@ Prevents players from dropping items that match the material conditions.
 `ALL` Applies as global condition making the delay affect to all materials dropped.
 
 **Input**\
-`ForbiddenMessage` This is optional, it's the message to be sent to player if material is not allowed.
+`ForbiddenMessage` This is optional, it's the message to be sent to player if material is blacklisted.
 
 **Usage:** `/rg flag region-identifier blacklist-item-drops endsWith:_HELMET;endsWith:_CHESTPLATE;endsWith:_LEGGINGS;endsWith:_BOOTS=&cYou cannot drop armor here!`\
 The example above prevents player from dropping any part of armor.
