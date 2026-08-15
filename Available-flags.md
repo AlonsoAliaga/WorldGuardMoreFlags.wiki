@@ -1046,8 +1046,11 @@ Set player's saturation level.
 **Format:** `[SET_SATURATION]value`\
 `value` New saturation level for player.\
 **Example:** `[SET_SATURATION]10.0`
-## `[BLINK]` (Might have bugs ⛔)
-Teleports player to a location in view direction if enough space is available.\
+## `[BLINK]`
+Teleports player to a location in view direction if enough space is available.
+> [!CAUTION]
+> ⛔ **This action can be bugged, use with caution.**
+
 **Format:** `[BLINK]distance`\
 `distance` Maximum distance to blink in player view direction.\
 **Example:** `[BLINK]4`
