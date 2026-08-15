@@ -142,7 +142,8 @@ This options disables:
 **Usage:** `/rg flag region-identifier villager-trade &cYou are not allowed to trade with villagers here.`
 
 # Upcoming flags in future updates!
-:warning: **THESE FLAGS ARE NOT AVAILABLE YET.**
+> [!WARNING]
+> :warning: **THESE FLAGS ARE NOT AVAILABLE YET.**
 
 This is the list of upcoming flags to be added in future updates.\
 The list might be modified, some might be removed or new can be added.
@@ -233,7 +234,8 @@ Teleports the player to desired location when the player dies.
 `here` Selects current player location.\
 `x,y,z,yaw?,pitch?` Selects target location.
 
-:warning: **Respawn is delayed due to minecraft behavior, teleportation is not instant, it takes some ticks.**
+> [!WARNING]
+> :warning: **Respawn is delayed due to minecraft behavior, teleportation is not instant, it takes some ticks.**
 
 **Usage:** `/rg flag region-identifier teleport-on-death here`
 ## `command-on-death` ✝️
@@ -248,8 +250,9 @@ Includes one additional action available for this flag:\
 `[KEEP_INVENTORY]` Set keep inventory rule for the event using `PlayerDeathEvent#setKeepInventory(true);` Can be ignored by other plugins.\
 `[KEEP_EXPERIENCE]` Removes the drops directly from the event using `PlayerDeathEvent#setKeepLevel(true);` Can be ignored by other plugins.\
 
-:warning: **If [RESPAWN] is present, all commands will be executed after player respawns. (Probably, after some ticks)**
-:warning: **If you want to execute a command before player respawns add `[PRE_RESPAWN]` before the command.**
+> [!WARNING]
+> :warning: **If [RESPAWN] is present, all commands will be executed after player respawns. (Probably, after some ticks)**\
+> :warning: **If you want to execute a command before player respawns add `[PRE_RESPAWN]` before the command.**
 
 For multiple commands, join them using semicolons `;`.
 
