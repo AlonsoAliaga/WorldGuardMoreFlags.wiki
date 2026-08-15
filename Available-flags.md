@@ -909,6 +909,28 @@ Sends a message as player.\
 ## `[MESSAGE]`
 Sends a message to the player.\
 **Example:** `[MESSAGE]&cThis message has been send to %username%!`
+## `[ACTION_BAR]`
+Sends a message to the player in action bar.
+> [!CAUTION]
+> ⛔ **Requires newer versions of Minecraft. Might not be allowed in old versions!**
+
+**Example:** `[ACTION_BAR]&cThis message has been send to %username% in action bar!`
+## `[TITLE]`
+Sends a message to the player in title.
+> [!CAUTION]
+> ⛔ **Might stop working in future versions due to changes in PaperMC!**
+
+**Format:**\
+`Title;Subtitle;FadeIn;StayTime;FadeOut`
+
+**Input:**\
+`Title` Title to send. Supports `-e`.\
+`Subtitle` Subtitle to send. Supports `-e`.\
+`FadeIn` Optional. Time the title takes to fully appear. Default: 15.\
+`StayTime` Optional. Time the title stays on screen. Default: 30.\
+`FadeOut` Optional. Time the title takes to fully disappear. Default: 15.
+
+**Example:** `[TITLE]&c&lHey %username%;&4&lYou cannot do that here!;15;30;15`
 ## `[DAMAGE]`
 Causes damage to player.\
 **Format:** `[DAMAGE]amount`\
