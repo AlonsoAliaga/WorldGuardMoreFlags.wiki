@@ -10,12 +10,14 @@ These conditions allows owners to filter which players can enter/exit a region.
 Is the condition that will be checked for the player before entering/exiting a region.\
 Identifiers of each condition are NOT important, it's just to allow creating many of them.
 
-⚠️ **Remember, you can have many conditions inside a condition block.**
+> [!IMPORTANT]
+> ⚠️ **Remember, you can have many conditions inside a condition block.**
 
 ## Condition block
 Is the section that contains all conditions inside that will be checked.
 
-⚠️ **This is the value you will have to use to set the region flag.**
+> [!NOTE]
+> ⚠️ **This is the value you will have to use to set the region flag.**
 
 ```yml
 Options:
@@ -47,13 +49,15 @@ Once done, to access the region vip permission and level 10 will be required to 
 # Available conditions:
 The full list of conditions will be detailed in this section.
 
-:warning: **Reminder:**\
-All conditions allow `Success-message` and `Failed-message`.\
-`Success-message` Message sent if player passes the condition.\
-`Failed-message` Message sent if player fails the condition.
+> [!IMPORTANT]
+> :warning: **Reminder:**\
+> All conditions allow `Success-message` and `Failed-message`.\
+> `Success-message` Message sent if player passes the condition.\
+> `Failed-message` Message sent if player fails the condition.
 
-_**It's recommended to set the success message only to the last condition**_\
-_**and set all fail messages in case player fails any of them.**_
+> [!NOTE]
+> _🍀 **It's recommended to set the success message only to the last**_\
+> _**condition and set all fail messages in case player fails any of them.**_
 
 This is the full list of conditions available:
 ## `HAS_PERMISSION`
@@ -224,7 +228,8 @@ Listed-versions option allows some range checks:\
 
 💡 **[Check available protocol versions here.](https://minecraft.wiki/w/Minecraft_Wiki:Projects/wiki.vg_merge/Protocol_History)**
 
-⚠️ **You can use many range conditions using commas like `-57,120-250,422-650,700+`**
+> [!NOTE]
+> ⚠️ **You can use many range conditions using commas like `-57,120-250,422-650,700+`**
 
 ```yml
 Options:
@@ -245,7 +250,8 @@ Listed-versions option allows some range checks:\
 
 💡 **[Check available protocol versions here.](https://minecraft.wiki/w/Minecraft_Wiki:Projects/wiki.vg_merge/Protocol_History)**
 
-⚠️ **You can use many range conditions using commas like `-57,120-250,422-650,700+`**
+> [!NOTE]
+> ⚠️ **You can use many range conditions using commas like `-57,120-250,422-650,700+`**
 
 ```yml
 Options:
@@ -261,12 +267,14 @@ Options:
 This is to allow other plugins to create specific conditions for this plugin.\
 The other plugin MUST create the full condition so WorldGuardMoreFlags parse it.
 
-⚠️ **All data from this type is controlled by the other plugin including ranges or bounds checks.**
+> [!CAUTION]
+> ⚠️ **All data from this type is controlled by the other plugin including ranges or bounds checks.**
 
 You might not need this ever, but it's here in case a developer decides to add support.\
 Follow intructions from the plugin adding the condition or ask in his support server.
 
-⚠️ **The custom identifier is created by other plugin, so if you don't find it, ask the developer of that plugin.**
+> [!IMPORTANT]
+> ⚠️ **The custom identifier is created by other plugin, so if you don't find it, ask the developer of that plugin.**
 
 ```yml
 Options:
