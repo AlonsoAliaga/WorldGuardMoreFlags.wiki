@@ -742,6 +742,33 @@ When a player dies and items are dropped, it removes the items that match blackl
 
 **Usage:** `/rg flag region-identifier blacklist-death-drops startsWith:LEATHER_;endsWith:GOLDEN_APPLE;TOTEM;TOTEM_OF_UNDYING`\
 _The example above prevents all **leather items**, **enchanted golden apples**, **golden apples** and **totems** from being droped on the floor._
+## `action-on-consume` 🍪
+Executes actions when consuming an item that meets the conditions.
+
+> [!IMPORTANT]
+> ✅ **Make sure you test the behavior of your configuration before using in production.**
+> 🔰 **More than one group of Material=Action can be used using `;|;` between them.**
+
+> [!WARNING]
+> ⚠️ **Make sure you use the correct material available for your server version.**
+
+**Format:**\
+`MaterialCondition1;MaterialCondition2;etc=Action1;Action2;etc`
+
+**Material conditions:**
+`MATERIAL` The material itself. [Full list of materials here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html).\
+`startsWith:word` Check if material starts with the specified word.\
+`endsWith:word` Check if material ends with the specified word.\
+`ALL` Applies as global condition in case material doesn't match previous conditions.
+
+**Actions:**
+Supports [all available actions listed here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F).
+Includes two additional actions available for this flag:\
+`[CANCEL_EVENT]` Cancels the interact event.\
+`[SET_MATERIAL_COOLDOWN]material,seconds` Set cooldown for material to specified seconds. Supports `CURRENT` for current consumed material.
+
+**Usage:** `/rg flag region-identifier action-on-consume endsWith:GOLDEN_APPLE=[PUSH_ENTITIES]3,2,2,true;[MESSAGE]&6Enemies were thrown back!;[PLAY_SOUND]EXPLODE|ENTITY_GENERIC_EXPLODE,1,1`\
+_The example above will push players back in a radius of 3 when player eats an (enchanted)golden apple._
 ## `action-on-item-interact` 🍜
 Executes actions when interacting with a material that meets the conditions.
 
