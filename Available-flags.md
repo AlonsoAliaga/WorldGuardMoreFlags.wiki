@@ -1026,7 +1026,7 @@ Clears freeze effect.\
 ## `[HEAL]`
 Heals player.
 > [!WARNING]
-> ⚠️ Might have unexpected results when using it in `command-on-death`.
+> ⚠️ **Might have unexpected results when using it in `command-on-death`.**
 
 **Format:** `[HEAL]value`\
 `value` Value to add to health for player.\
@@ -1034,7 +1034,7 @@ Heals player.
 ## `[SET_HEALTH]`
 Set player's health.
 > [!WARNING]
-> ⚠️ When using it in `command-on-death`, health will be set after respawn.
+> ⚠️ **When using it in `command-on-death`, health will be set after respawn.**
 
 > [!CAUTION]
 > ⛔ Might cause issues when using in damage related flags! Test before using in production!
@@ -1050,7 +1050,7 @@ Set player's food level.\
 ## `[SET_FOOD]`
 Set player's food level.
 > [!WARNING]
-> ⚠️ When using it in `command-on-death`, food will be set after respawn.
+> ⚠️ **When using it in `command-on-death`, food will be set after respawn.**
 
 **Format:** `[SET_FOOD]value`\
 `value` New food level for player.\
@@ -1063,7 +1063,7 @@ Set player's saturation level.\
 ## `[SET_SATURATION]`
 Set player's saturation level.
 > [!WARNING]
-> ⚠️ When using it in `command-on-death`, saturation will be set after respawn.
+> ⚠️ **When using it in `command-on-death`, saturation will be set after respawn.**
 
 **Format:** `[SET_SATURATION]value`\
 `value` New saturation level for player.\
@@ -1079,7 +1079,7 @@ Teleports player to a location in view direction if enough space is available.
 ## `[DROP_HAND]`
 Drop item in player hand.
 > [!WARNING]
-> ⚠️ This action is not blocked by drop related flags.
+> ⚠️ **This action is not blocked by drop related flags.**
 
 
 **Format:** `[DROP_HAND]mainHand`\
@@ -1091,7 +1091,7 @@ Switchs items in player hands.\
 ## `[PULL_ENTITIES]`
 Pull entities to player location.
 > [!WARNING]
-> ⚠️ This action affects all living entities excluding ArmorStands by default.\
+> ⚠️ **This action affects all living entities excluding ArmorStands by default.**\
 > You can modify this in `config.yml` in option `Options.Actions.push-pull-entities`.
 
 
@@ -1104,7 +1104,7 @@ Pull entities to player location.
 ## `[PUSH_ENTITIES]`
 Push entities from player location.
 > [!WARNING]
-> ⚠️ This action affects all living entities excluding ArmorStands by default.\
+> ⚠️ **This action affects all living entities excluding ArmorStands by default.**\
 > You can modify this in `config.yml` in option `Options.Actions.push-pull-entities`.
 
 
@@ -1114,11 +1114,20 @@ Push entities from player location.
 `force` Force applied to the vector with multiply method.\
 `ignoreKnockBackFlag?` Should plugin register the vector to prevent knockback denegation?. _true/false_ (Default: false)\
 **Example:** `[PUSH_ENTITIES]3,2,1.5,false`
+## `[ELYTRA_BOOST]`
+Boost player velocity only if player is gliding.
+> [!WARNING]
+> ⚠️ **This only applies if player is gliding. It doesn't check if player has ELYTRA.**
+
+**Format:** `[ELYTRA_BOOST]force,effect?,amount`\
+`force` What force should we apply when boosting.\
+`effect?` Should particles should be spawned when boosted? Default: true\
+`amount?` Amount of particles to spawn when boosting. Default: 3\
+**Example:** `[ELYTRA_BOOST]2,true,2`
 ## `[SHOOT_PROJECTILE]`
 Shoot projectile using player as source.
 > [!WARNING]
-> ⚠️ Only entity types marked as Projectile can be used.
-
+> ⚠️ **Only entity types marked as Projectile can be used.**
 
 **Format:** `[SHOOT_PROJECTILE]type,force`\
 `type` Entity type to be shot as projectile. [Full list of entity types](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html) (not all are projectiles)\
