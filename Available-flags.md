@@ -649,6 +649,25 @@ Message to be sent to the player.
 Supports `-e` to not send any message.
 
 **Usage:** `/rg flag region-identifier disable-offhand-swap &cSwapping items here is not allowed!`
+## `exp-bottle-multiplier` 🧪
+Multiplies thrown experience from bottles thrown inside the region.
+
+> [!CAUTION]
+> ⛔ **If experience is not used to repair armor, player will receive the experience.**\
+> ⛔ **If experience is important in your server or players can withdraw exp in bottles, DO NOT USE!**\
+> ❌ **As they could potencially withdraw and multiply the experience by repeating the action!**
+
+> [!IMPORTANT]
+> ⚠️ **Useful to make regions in which exp bottles repairs armor with mending faster.**
+
+**Format:**\
+`Multiplier`
+
+**Input**\
+`Multiplier` Value to multiply the thrown experience from bottle.
+
+**Usage:** `/rg flag region-identifier exp-bottle-multiplier 2.5`\
+_The example above multiplies experience dropped by experience bottle by x2.5 inside region._
 ## `life-steal` 🩸
 Executes life steal when a player damages an entity.
 
