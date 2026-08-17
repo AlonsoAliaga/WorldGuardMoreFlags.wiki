@@ -875,6 +875,28 @@ Includes five additional actions available for this flag:\
 
 **Usage:** `/rg flag region-identifier action-on-item-interact MUSHROOM_SOUP;MUSHROOM_STEW=[CANCEL_EVENT];[SET_MATERIAL]BOWL;[HEAL]4`\
 _The example above will heal player when right clicking a mushroom soup and will convert the item to an empty bowl._
+## `switch-on-projectile` 🚶🏻‍➡️🔛🚶🏻
+When launching an allowed projectile, switches places with hit player.
+
+> [!CAUTION]
+> ⛔ **Flag does NOT prevent players from launching the projectile if in cooldown.**
+
+> [!IMPORTANT]
+> ⚠️ **Both, shooter and target must be in a region with `switch-projectile` flag.**\
+> ⚠️ **This is excluded when using `[SHOOT_PROJECTILE]` action in any region.**
+
+**Format:**\
+`EntityType1;EntityType2;etc;cooldown:time;messages=switchMessage,cooldownMessage,availableMessage`
+
+**Input**\
+`EntityType` Allowed projectile type to mark as switch projectile. Supports `ALL`.\
+`time` Cooldown in seconds before switch is available again.\
+`switchMessage` Message sent to player when to player places are switched. Supports `-e`.\
+`cooldownMessage` Message sent to player when to player is in cooldown. Supports `-e`.\
+`availableMessage` Message sent to player when ability is available again. Supports `-e`.
+
+**Usage:** `/rg flag region-identifier switch-on-projectile SNOWBALL;cooldown=5;messages=&eYou switched places with &a{TARGET}&e!,&cSwitch ability in cooldown for &b{COOLDOWN}s&c!,&aSwitch ability is now available!`\
+_The example above enables switch projectiles for snowballs with a cooldown of 5 seconds._
 ## `headshot-projectile` 🎯
 Allows headshots in the area when hitting near the head.
 
@@ -916,7 +938,7 @@ Crops are replanted after broken by a player.
 `state` Supports `allow` and `deny`. Requires `allow` for auto replant.
 
 **Usage:** `/rg flag region-identifier auto-replant-crops allow`
-## `infinite-dispenser` 🌱
+## `infinite-dispenser` ♾️
 Activated dispenser inside a region will restock the same item that was dispensed.
 
 > [!CAUTION]
@@ -1202,7 +1224,9 @@ Shoot projectile using player as source.
 > [!WARNING]
 > ⚠️ **Only entity types marked as Projectile can be used.**
 
-**Format:** `[SHOOT_PROJECTILE]type,force`\
+**Format:** `[SHOOT_PROJECTILE]type,force,metadata:metadatainfo?`\
 `type` Entity type to be shot as projectile. [Full list of entity types](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html) (not all are projectiles)\
 `force` Force applied to the vector with multiply method.\
+`metadatainfo?` Optional. Supports `explosive`, `switch` and `headshot`.\
+⠀⠀Additionally, allows setting custom metadata string if none of the above.\
 **Example:** `[SHOOT_PROJECTILE]SNOWBALL,1.5`
