@@ -874,7 +874,61 @@ Includes five additional actions available for this flag:\
 `[REDUCE_AMOUNT]amountToReduce` Reduces the interacted item amount in the specified value. If result is zero, item is removed.
 
 **Usage:** `/rg flag region-identifier action-on-item-interact MUSHROOM_SOUP;MUSHROOM_STEW=[CANCEL_EVENT];[SET_MATERIAL]BOWL;[HEAL]4`\
-The example above will heal player when right clicking a mushroom soup and will convert the item to an empty bowl.
+_The example above will heal player when right clicking a mushroom soup and will convert the item to an empty bowl._
+## `headshot-projectile` 🎯
+Allows headshots in the area when hitting near the head.
+
+> [!CAUTION]
+> ⛔ **Flag does NOT prevent players from launching the projectile if in cooldown.**\
+> ⛔ **Test this flag before using in production server.**
+
+> [!IMPORTANT]
+> ⚠️ **Both, shooter and target must be in a region with `headshot-projectile` flag.**\
+> ⚠️ **This is excluded when using `[SHOOT_PROJECTILE]` action in any region.**
+
+**Format:**\
+`EntityType1;EntityType2;etc;force=modifier;Action1;Action2;etc`
+
+**Input**\
+`EntityType` Allowed projectile type to mark as headshot projectile. Supports `ALL`.\
+`modifier` Value to modify the damage. Supports `modifier` to set and `xmodifier` to multiply it.\
+`Action` Supports [all available actions listed here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F).
+
+**Usage:** `/rg flag region-identifier headshot-projectile ARROW;force=1.5;[ACTION_BAR]&cHeadshot for &b{TARGET}&c from &b{DISTANCE}&c blocks!;[PLAY_SOUND]ENTITY_ARROW_HIT_PLAYER|ARROW_HIT,1,1`\
+_The example above allows headshots for arrows._
+## `auto-replant-crops` 🌱
+Crops are replanted after broken by a player.
+
+> [!CAUTION]
+> ⛔ **Test this flag before using in production server.**
+
+> [!IMPORTANT]
+> ⚠️ **Flag sets block type to the broken block again after one tick.**\
+> ⚠️ **This does not prevent breaking other blocks. Use `allow-break-block` flag.**
+
+> [!NOTE]
+> ❓ **This flag checks if broken block is a crop (internally) to decide if replant or not.**
+
+**Format:**\
+`state`
+
+**Input**\
+`state` Supports `allow` and `deny`. Requires `allow` for auto replant.
+
+**Usage:** `/rg flag region-identifier auto-replant-crops allow`
+## `infinite-dispenser` 🌱
+Activated dispenser inside a region will restock the same item that was dispensed.
+
+> [!CAUTION]
+> ⛔ **Test this flag before using in production server.**
+
+**Format:**\
+`state`
+
+**Input**\
+`state` Supports `allow` and `deny`. Requires `allow` for intinite dispense.
+
+**Usage:** `/rg flag region-identifier infinite-dispenser allow`
 ## `action-on-entry` ⬆️
 Execute actions when player enters a region.
 
