@@ -4,6 +4,8 @@
 + [Available flags](Available-flags)
 + [Commands](Commands)
 + [Entry/Exit-Conditions](Entry-&-Exit-Conditions)
+## Danger zone ⚠️
++ [Potential new flags](Disclaimer) 🚩
 ## Developer API
 + [Hook with WorldGuardMoreFlags](Developer-API)
 ## Plugin stats
