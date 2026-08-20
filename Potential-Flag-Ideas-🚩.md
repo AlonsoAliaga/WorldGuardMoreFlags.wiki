@@ -20,6 +20,11 @@ However, please keep in mind that nothing is guaranteed, and these ideas may nev
 * `skull-drop-on-death`
 * `disable-item-pickup`
 * `prevent-bed-explosion`
+* `disable-bed-enter`
+* `sprint-requires-full-health`
+* `disable-damage-for-entity`
+* `disable-damage-from-entity`
+* `disable-enchanting-table`
 
 > [!NOTE]
 > **If you are looking for the current list of available flags, [click here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags)!**
