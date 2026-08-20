@@ -61,6 +61,14 @@ Aliases available are:\
 `-onlyconsole` Logs information console only. (Overrides `-console` option)\
 `-global` Logs information about `__global__` region in the world.
 
+## /worldguardmoreflags setdefault <explosive/headshot/switch>
+**Description:** Changes default data for some projectiles related data for `[SHOOT_PROJECTILE]` action.\
+**Permission:** worldguardmoreflags.admin
+
+> [!NOTE]
+> This data is used when the `[SHOOT_PROJECTILE]` action is used but target location doesn't have the respective flag to grab the information.\
+> In that case, this default information is used as a backup to still be able to customize the projectile data.
+
 ## /worldguardmoreflags reload
 **Description:** Reload messages and some checks. (Restart recommended)\
 **Permission:** worldguardmoreflags.admin
