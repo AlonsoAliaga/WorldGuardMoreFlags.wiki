@@ -53,9 +53,13 @@ Aliases available are:\
 - Example above gives players in a radius of 7 all armor parts with specified options. (Color purple)
 <img width="279" height="62" alt="image" src="https://github.com/user-attachments/assets/106eb81d-9b06-487f-bfbc-08080970ba1e" />
 
-## /worldguardmoreflags debugflags <-console> <-onlyconsole>
+## /worldguardmoreflags debugflags <-console> <-onlyconsole> <-global>
 **Description:** Debugs flags in current player location.\
 **Permission:** worldguardmoreflags.admin
+
+`-console` Logs information in player chat and console.\
+`-onlyconsole` Logs information console only. (Overrides `-console` option)\
+`-global` Logs information about `__global__` region in the world.
 
 ## /worldguardmoreflags reload
 **Description:** Reload messages and some checks. (Restart recommended)\
