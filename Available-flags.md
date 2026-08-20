@@ -1241,7 +1241,8 @@ Boost player velocity only if player is gliding.
 ## `[SHOOT_PROJECTILE]`
 Shoot projectile using player as source.
 > [!WARNING]
-> ⚠️ **Only entity types marked as Projectile can be used.**
+> ⚠️ **Only entity types marked as Projectile can be used.**\
+> ⚠️ **Read important information about this action usage [in this link](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Commands#worldguardmoreflags-setdefault-explosiveheadshotswitch)**.
 
 **Format:** `[SHOOT_PROJECTILE]type,force,metadata:metadatainfo?`\
 `type` Entity type to be shot as projectile. [Full list of entity types](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html) (not all are projectiles)\
