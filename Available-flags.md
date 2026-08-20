@@ -2,7 +2,7 @@ This plugin adds new useful flags to be used by server owners.\
 Some of them are good for lobbies, spawns, events or even minigames!
 
 This is the list of available flags:
-## `command-on-sneak` 🧎🏻‍♂️‍➡️
+## `action-on-sneak` 🧎🏻‍♂️‍➡️
 Run actions when player sneaks.
 
 **Actions:**\
@@ -10,20 +10,20 @@ Run actions when player sneaks.
 
 If not specified, it will be sent as message to the player.
 
-For multiple commands, join them using semicolons `;`.
+For multiple actions, join them using semicolons `;`.
 
-**Usage:** `/rg flag region-identifier command-on-sneak [MESSAGE]&6You sneaked in this region. You will be send to spawn!;[CONSOLE]spawn %username%`
-## `command-on-release-sneak` 🚶🏻‍♂️‍➡️
-Run commands when player stops sneaking.
+**Usage:** `/rg flag region-identifier action-on-sneak [MESSAGE]&6You sneaked in this region. You will be send to spawn!;[CONSOLE]spawn %username%`
+## `action-on-release-sneak` 🚶🏻‍♂️‍➡️
+Run actions when player stops sneaking.
 
 **Actions:**\
 [Full list of all available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)
 
 If not specified, it will be sent as message to the player.
 
-For multiple commands, join them using semicolons `;`.
+For multiple actions, join them using semicolons `;`.
 
-**Usage:** `/rg flag region-identifier command-on-release-sneak [MESSAGE]&6You released sneak in this region. You will be send to spawn!;[CONSOLE]spawn %username%`
+**Usage:** `/rg flag region-identifier action-on-release-sneak [MESSAGE]&6You released sneak in this region. You will be send to spawn!;[CONSOLE]spawn %username%`
 ## `teleport-on-sneak` 🧎🏻‍♂️‍➡️
 Teleports the player to desired location when the player sneaks.
 
@@ -238,9 +238,8 @@ Teleports the player to desired location when the player dies.
 > :warning: **Respawn is delayed due to minecraft behavior, teleportation is not instant, it takes some ticks.**
 
 **Usage:** `/rg flag region-identifier teleport-on-death here`
-## `command-on-death` ✝️
-Run commands when player dies.\
-Commands can be executed as console, player, player chat or message to player.
+## `action-on-death` ✝️
+Run actions when player dies.
 
 **Actions:**\
 Allows [all available actions from this list](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F).\
@@ -251,12 +250,12 @@ Includes one additional action available for this flag:\
 `[KEEP_EXPERIENCE]` Removes the drops directly from the event using `PlayerDeathEvent#setKeepLevel(true);` Can be ignored by other plugins.\
 
 > [!WARNING]
-> :warning: **If [RESPAWN] is present, all commands will be executed after player respawns. (Probably, after some ticks)**\
-> :warning: **If you want to execute a command before player respawns add `[PRE_RESPAWN]` before the command.**
+> :warning: **If [RESPAWN] is present, all actions will be executed after player respawns. (Probably, after some ticks)**\
+> :warning: **If you want to execute an action before player respawns add `[PRE_RESPAWN]` before the action.**
 
-For multiple commands, join them using semicolons `;`.
+For multiple actions, join them using semicolons `;`.
 
-**Usage:** `/rg flag region-identifier command-on-death [RESPAWN];[MESSAGE]&6You just died in this region.`
+**Usage:** `/rg flag region-identifier action-on-death [RESPAWN];[MESSAGE]&6You just died in this region.`
 ## `disable-enderpearl-throw` 🟢
 Prevents player from throwing enderpearls and sends a message to player.
 
@@ -1121,7 +1120,7 @@ Clears freeze effect.\
 ## `[HEAL]`
 Heals player.
 > [!WARNING]
-> ⚠️ **Might have unexpected results when using it in `command-on-death`.**
+> ⚠️ **Might have unexpected results when using it in `action-on-death`.**
 
 **Format:** `[HEAL]value`\
 `value` Value to add to health for player.\
@@ -1129,7 +1128,7 @@ Heals player.
 ## `[SET_HEALTH]`
 Set player's health.
 > [!WARNING]
-> ⚠️ **When using it in `command-on-death`, health will be set after respawn.**
+> ⚠️ **When using it in `action-on-death`, health will be set after respawn.**
 
 > [!CAUTION]
 > ⛔ Might cause issues when using in damage related flags! Test before using in production!
@@ -1145,7 +1144,7 @@ Set player's food level.\
 ## `[SET_FOOD]`
 Set player's food level.
 > [!WARNING]
-> ⚠️ **When using it in `command-on-death`, food will be set after respawn.**
+> ⚠️ **When using it in `action-on-death`, food will be set after respawn.**
 
 **Format:** `[SET_FOOD]value`\
 `value` New food level for player.\
@@ -1158,7 +1157,7 @@ Set player's saturation level.\
 ## `[SET_SATURATION]`
 Set player's saturation level.
 > [!WARNING]
-> ⚠️ **When using it in `command-on-death`, saturation will be set after respawn.**
+> ⚠️ **When using it in `action-on-death`, saturation will be set after respawn.**
 
 **Format:** `[SET_SATURATION]value`\
 `value` New saturation level for player.\
