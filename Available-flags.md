@@ -917,6 +917,26 @@ Allows headshots in the area when hitting near the head.
 
 **Usage:** `/rg flag region-identifier headshot-projectile ARROW;force=1.5;[ACTION_BAR]&cHeadshot for &b{TARGET}&c from &b{DISTANCE}&c blocks!;[PLAY_SOUND]ENTITY_ARROW_HIT_PLAYER|ARROW_HIT,1,1`\
 _The example above allows headshots for arrows._
+## `explosive-projectile` 🧨
+Projectiles shot in a region are explosive when hit a block.
+
+> [!CAUTION]
+> ⛔ **Test this flag before using in production server.**
+
+> [!IMPORTANT]
+> ⚠️ **Both, shooter and target block must be in a region with `explosive-projectile` flag.**\
+> ⚠️ **This is excluded when using `[SHOOT_PROJECTILE]` action in any region.**
+
+**Format:**\
+`EntityType1,EntityType2,etc=force,setFire,breakBlocks`
+
+**Input**\
+`EntityType` Allowed projectile type to mark as headshot projectile. Supports `ALL`.\
+`force` Explosion strength.\
+`setFire` Should explosion produce fire? Default `false`\
+`breakBlocks` Should explosion break blocks? Default `false`
+
+**Usage:** `/rg flag region-identifier headshot-projectile ARROW,SPECTRAL_ARROW=1.5,false,false`
 ## `auto-replant-crops` 🌱
 Crops are replanted after broken by a player.
 
