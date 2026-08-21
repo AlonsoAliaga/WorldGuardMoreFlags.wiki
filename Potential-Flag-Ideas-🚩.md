@@ -25,6 +25,7 @@ However, please keep in mind that nothing is guaranteed, and these ideas may nev
 * `disable-damage-for-entity`
 * `disable-damage-from-entity`
 * `disable-enchanting-table`
+* `tnt-on-death`
 
 > [!NOTE]
 > **If you are looking for the current list of available flags, [click here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags)!**
