@@ -4,7 +4,7 @@
 This plugin adds many new useful flags to use with WorldGuard plugin!\
 Useful for **survival minigame**s, **pvp events**, **parkour**, **escape rooms**, **adventure maps** and **more!**
 
-**More than 30 brand new flags!** 🥳
+**More than 50 new amazing flags!** 🥳
 
 **This plugin requires configuration to work as you want. [Feel free to ask questions in our discord](https://alonsoaliaga.com/discord).**
 ## Resources
