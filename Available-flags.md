@@ -40,7 +40,7 @@ Teleports the player to desired location when the player stops sneaking.
 `x,y,z,yaw?,pitch?` Selects target location.
 
 **Usage:** `/rg flag region-identifier teleport-on-release-sneak here`
-## `teleport-on-jump` 🤾🏻
+## `teleport-on-jump` 🤾🏻 (Paper only)
 Teleports the player to desired location when the player jumps.
 
 > [!WARNING]
@@ -390,7 +390,7 @@ You can also use `ALL` as DamageCause to multiply all damages.
 
 Following example will multiply damage from projectiles and fire by 2.0 and the rest by 1.5 only.\
 **Usage:** `/rg flag region-identifier damage-multiplier PROJECTILE,FIRE=2;ALL=1.5`
-## `jump-multiplier` 🤾🏻
+## `jump-multiplier` 🤾🏻 (Paper only)
 Multiplies the jump force when player jumps.
 
 > [!WARNING]
