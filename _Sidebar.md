@@ -3,6 +3,7 @@
 ## Getting started
 + [Available flags](Available-flags)
 + [Commands](Commands)
++ [Placeholders](Placeholders)
 + [Entry/Exit-Conditions](Entry-&-Exit-Conditions)
 ## Danger zone ⚠️
 + [Potential new flags](Disclaimer) 🚩
