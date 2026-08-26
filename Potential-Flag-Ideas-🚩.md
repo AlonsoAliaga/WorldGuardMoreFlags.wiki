@@ -26,6 +26,7 @@ However, please keep in mind that nothing is guaranteed, and these ideas may nev
 * `disable-damage-from-entity`
 * `disable-enchanting-table`
 * `tnt-on-death`
+* `disable-inventory-click`
 
 > [!NOTE]
 > **If you are looking for the current list of available flags, [click here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags)!**
