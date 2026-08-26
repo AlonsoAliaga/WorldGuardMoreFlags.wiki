@@ -874,6 +874,26 @@ Includes five additional actions available for this flag:\
 
 **Usage:** `/rg flag region-identifier action-on-item-interact MUSHROOM_SOUP;MUSHROOM_STEW=[CANCEL_EVENT];[SET_MATERIAL]BOWL;[HEAL]4`\
 _The example above will heal player when right clicking a mushroom soup and will convert the item to an empty bowl._
+## `drop-item-remover` 🗑️
+When an item is dropped (if not cancelled), it prevents players from picking it up again and removes it after specified seconds.
+
+> [!CAUTION]
+> ⛔ **Test this flag before using in production server.**
+> ⛔ **Dropped items cannot be picked up by players anymore, they will be lost.**
+
+> [!IMPORTANT]
+> ⚠️ **This flag makes the item unavailable to be picked up by players.**
+> ⚠️ **Items can still be collected by hoppers or similar.**
+
+**Format:**\
+`delay=time;MaterialCondition1;MaterialCondition2;etc`
+
+**Input**\
+`time` Time in seconds before the item is removed.\
+`MaterialCondition` The material condition to match. Supports `ALL`.
+
+**Usage:** `/rg flag region-identifier drop-item-remover delay=2;MUSHROOM_SOUP;MUSHROOM_STEW;BOTTLE`\
+_The example above will remove bowls, mushroom soups and bottles after 2 seconds._
 ## `switch-on-projectile` 🚶🏻‍➡️🔛🚶🏻
 When launching an allowed projectile, switches places with hit player.
 
@@ -967,9 +987,22 @@ Activated dispenser inside a region will restock the same item that was dispense
 `state`
 
 **Input**\
-`state` Supports `allow` and `deny`. Requires `allow` for intinite dispense.
+`state` Supports `allow` and `deny`. Requires `allow` for infinite dispense.
 
 **Usage:** `/rg flag region-identifier infinite-dispenser allow`
+## `infinite-dropper` ♾️
+Activated dropper inside a region will restock the same item that was dropped.
+
+> [!CAUTION]
+> ⛔ **Test this flag before using in production server.**
+
+**Format:**\
+`state`
+
+**Input**\
+`state` Supports `allow` and `deny`. Requires `allow` for infinite dropper.
+
+**Usage:** `/rg flag region-identifier infinite-dropper allow`
 ## `action-on-entry` ⬆️
 Execute actions when player enters a region.
 
