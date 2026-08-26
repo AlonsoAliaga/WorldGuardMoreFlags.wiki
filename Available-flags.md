@@ -1068,7 +1068,7 @@ Sends a message to the player in title.
 > ⛔ **Might stop working in future versions due to changes in PaperMC!**
 
 **Format:**\
-`Title;Subtitle;FadeIn;StayTime;FadeOut`
+`Title,Subtitle,FadeIn,StayTime,FadeOut`
 
 **Input:**\
 `Title` Title to send. Supports `-e`.\
@@ -1077,7 +1077,7 @@ Sends a message to the player in title.
 `StayTime` Optional. Time the title stays on screen. Default: 30.\
 `FadeOut` Optional. Time the title takes to fully disappear. Default: 15.
 
-**Example:** `[TITLE]&c&lHey %username%;&4&lYou cannot do that here!;15;30;15`
+**Example:** `[TITLE]&c&lHey %username%,&4&lYou cannot do that here!,15,30,15`
 ## `[DAMAGE]`
 Causes damage to player.\
 **Format:** `[DAMAGE]amount`\
