@@ -892,7 +892,7 @@ When an item is dropped (if not cancelled), it prevents players from picking it 
 `time` Time in seconds before the item is removed.\
 `MaterialCondition` The material condition to match. Supports `ALL`.
 
-**Usage:** `/rg flag region-identifier drop-item-remover delay=2;MUSHROOM_SOUP;MUSHROOM_STEW;BOTTLE`\
+**Usage:** `/rg flag region-identifier drop-item-remover delay=2;BOWL;MUSHROOM_SOUP;MUSHROOM_STEW;BOTTLE`\
 _The example above will remove bowls, mushroom soups and bottles after 2 seconds._
 ## `switch-on-projectile` 🚶🏻‍➡️🔛🚶🏻
 When launching an allowed projectile, switches places with hit player.
