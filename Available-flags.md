@@ -894,6 +894,24 @@ When an item is dropped (if not cancelled), it prevents players from picking it 
 
 **Usage:** `/rg flag region-identifier drop-item-remover delay=2;BOWL;MUSHROOM_SOUP;MUSHROOM_STEW;BOTTLE`\
 _The example above will remove bowls, mushroom soups and bottles after 2 seconds._
+## `action-on-jump` 🦘 (Paper only)
+Run actions when player jumps.
+
+> [!WARNING]
+> ⛔ **Available only using latest versions of Paper.**
+
+> [!CAUTION]
+> ⚠️ **This is overriden by `disable-jump` and `teleport-on-jump`.**\
+> ⚠️ **Do not use those flags when using this flag as this will not work.**
+
+**Actions:**\
+[Full list of all available actions here](https://github.com/AlonsoAliaga/WorldGuardMoreFlags/wiki/Available-flags#available-actions-%EF%B8%8F)\
+Includes one additional actions available for this flag:\
+`[CANCEL_EVENT]` Cancels the event.
+
+For multiple actions, join them using semicolons `;`.
+
+**Usage:** `/rg flag region-identifier action-on-jump [CANCEL_EVENT];[MESSAGE]&c&lYou cannot jump here!`
 ## `switch-on-projectile` 🚶🏻‍➡️🔛🚶🏻
 When launching an allowed projectile, switches places with hit player.
 
@@ -1003,6 +1021,35 @@ Activated dropper inside a region will restock the same item that was dropped.
 `state` Supports `allow` and `deny`. Requires `allow` for infinite dropper.
 
 **Usage:** `/rg flag region-identifier infinite-dropper allow`
+## `disguise-player` 🐦‍🔥
+Disguise player when entering a region, undisguise it when leaving a region.
+
+> [!WARNING]
+> ⛔ **Requires [LibsDisguises](www.spigotmc.org/resources/81/) plugin to work. Without it, it will NOT work.**\
+> ⛔ **Latest version is required, old versions might not be compatible.**
+
+> [!CAUTION]
+> ⚠️ **Overlaping two regions with this flag might cause big issues. Do NOT do it!**
+
+> [!IMPORTANT]
+> 🔰 **A known issue with LibsDisguises makes the disguised players to be**\
+> 🔰 **pushed in a direction and that cannot be 'fixed' from our side.**
+
+**Formats:**\
+1) `id:disguiseIdentifier`
+2) `EntityType:data,customname:CustomName`
+
+**Input**\
+`disguiseIdentifier` This is the identifier in case you created one in config.yml file.\
+`EntityType` The entity type you want the disguise to be. Supports `PLAYER`.\
+`data` Optional in some types. If type is `PLAYER`, use the target skin username.\
+`CustomName` Text in the nametag above player disguise.
+
+**Usage #1:** `/rg flag region-identifier disguise-player PLAYER:AlonsoAliaga,customname:&2&lDEVELOPER &aAlonsoAliaga &6[STAFF]`\
+_The example above will disguise the player as other player with skin name AlonsoAliaga with that custom name above._
+
+**Usage #2:** `/rg flag region-identifier disguise-player CHICKEN`\
+_The example above will disguise the player as chicken._
 ## `action-on-entry` ⬆️
 Execute actions when player enters a region.
 
