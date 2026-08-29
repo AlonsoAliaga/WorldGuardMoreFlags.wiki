@@ -667,6 +667,27 @@ Multiplies thrown experience from bottles thrown inside the region.
 
 **Usage:** `/rg flag region-identifier exp-bottle-multiplier 2.5`\
 _The example above multiplies experience dropped by experience bottle by x2.5 inside region._
+## `disable-regeneration` 🖤
+Disable specific (or all) type of regenerations in a region.\
+Useful to simulate the regeneration mechanic from UHC games.
+
+> [!WARNING]
+> ⛔ **This flag does not disable health gained by other plugins.**
+
+> [!CAUTION]
+> ⚠️ **Some regain health reasons are available for players so they will never be checked.**
+
+**Format:**\
+`RegainReason1,RegainReason2,RegainReason3,etc`
+
+**Input**\
+`RegainReason` The regain reason to disable, [check full list here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/EntityRegainHealthEvent.RegainReason.html). Supports `ALL`.
+
+**Usage #1:** `/rg flag region-identifier disable-regeneration ALL`\
+_The example above disables all type of health regeneration for players._
+
+**Usage #2:** `/rg flag region-identifier disable-regeneration REGEN;SATIATED;EATING`\
+_The example above disables almost all types of regeneration except potions and effects (like UHC, you need to eat a gapple)._
 ## `life-steal` 🩸
 Executes life steal when a player damages an entity.
 
