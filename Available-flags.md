@@ -678,7 +678,7 @@ Useful to simulate the regeneration mechanic from UHC games.
 > ⚠️ **Some regain health reasons are available for players so they will never be checked.**
 
 **Format:**\
-`RegainReason1,RegainReason2,RegainReason3,etc`
+`RegainReason1;RegainReason2;RegainReason3;etc`
 
 **Input**\
 `RegainReason` The regain reason to disable, [check full list here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/EntityRegainHealthEvent.RegainReason.html). Supports `ALL`.
